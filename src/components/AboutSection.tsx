@@ -1,0 +1,269 @@
+import { motion } from 'motion/react';
+import { GraduationCap } from 'lucide-react';
+import {
+  CORE_PILLARS,
+  JOURNEY_TIMELINE,
+  PERSONAL_INTERESTS,
+  PROFILE_INFO,
+  SCHOOLING_TIMELINE,
+} from '../data/about';
+import { SectionHeading } from './ui/SectionHeading';
+
+export function AboutSection() {
+  return (
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="relative border-t border-slate-800/70 bg-[#080D18] py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div id="about-heading">
+          <SectionHeading
+            index="01"
+            eyebrow="About · Foundations & Personal Story"
+            packetHeader="Header H2 · Education & Origins"
+            title="A software engineer bridging systems, connectivity and applied AI."
+            description="I work as a Software Engineer at Nokia, developing telecommunications software across 5G and 4G LTE platforms while actively exploring artificial intelligence and modern application engineering."
+            accentColor="#7C90AB"
+          />
+        </div>
+
+        {/* Narrative + Education & Schooling 2-Column Editorial Split */}
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="space-y-5 text-[15px] leading-[1.75] text-[#94A3B8] lg:col-span-6"
+          >
+            <p className="text-base text-slate-200">
+              My engineering perspective sits across three connected disciplines:
+              dependable software engineering, modern telecommunications networking,
+              and practical artificial intelligence.
+            </p>
+            <p>
+              At Nokia, I work primarily on transport component development — particularly
+              at Layer 2 — within 5G and 4G LTE software environments, alongside exposure
+              to emerging AI-RAN features. Working on production telecom infrastructure has
+              shaped how I value clean C++ and Python design, Linux tooling, containerization,
+              and disciplined CI/CD workflows.
+            </p>
+            <p>
+              Beyond network systems, I enjoy building user-facing AI-powered applications
+              using the Google Gemini API. Rather than viewing systems software, wireless
+              connectivity, and AI as separate silos, I am most energized where they
+              reinforce one another.
+            </p>
+
+            {/* Three Balanced Pillars */}
+            <div className="mt-8 grid grid-cols-1 gap-6 border-t border-slate-800/80 pt-8 sm:grid-cols-3">
+              {CORE_PILLARS.map((pillar) => (
+                <div key={pillar.index} className="space-y-2">
+                  <div className="flex items-center gap-2 font-mono text-xs tabular-nums">
+                    <span style={{ color: pillar.accent }}>{pillar.index}</span>
+                    <span className="h-px flex-1 bg-slate-800" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#94A3B8]">
+                    {pillar.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right Column: Highest Education + Schooling Progression */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="flex flex-col gap-6 lg:col-span-6"
+          >
+            <div className="rounded-xl border border-slate-800/90 bg-[#111C2D] p-6 sm:p-7">
+              <div className="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+                <div>
+                  <span className="font-mono text-xs text-[#60A5FA]">
+                    Education &amp; Schooling
+                  </span>
+                  <h3 className="font-display mt-1 text-lg font-semibold text-[#F8FAFC]">
+                    Academic Progression
+                  </h3>
+                </div>
+                <GraduationCap
+                  className="h-4 w-4 text-slate-400"
+                  aria-hidden="true"
+                />
+              </div>
+
+              <div className="mt-5 space-y-5">
+                {SCHOOLING_TIMELINE.map((edu, idx) => (
+                  <div
+                    key={edu.id}
+                    className={
+                      idx > 0 ? 'border-t border-slate-800/70 pt-5' : undefined
+                    }
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span
+                        className={
+                          idx === 0
+                            ? 'font-medium text-[#22D3EE]'
+                            : 'font-medium text-slate-400'
+                        }
+                      >
+                        {edu.level}
+                      </span>
+                      <span className="font-mono text-slate-500 tabular-nums">
+                        {edu.period}
+                      </span>
+                    </div>
+                    <h4 className="font-display mt-1 text-base font-semibold text-[#F8FAFC]">
+                      {edu.title}
+                    </h4>
+                    <p className="mt-0.5 text-xs text-slate-400">
+                      {edu.institution}
+                    </p>
+                    <p
+                      className={`mt-1.5 text-xs leading-relaxed ${
+                        edu.isPlaceholder
+                          ? 'italic text-slate-500'
+                          : 'text-[#94A3B8]'
+                      }`}
+                    >
+                      {edu.note}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 border-t border-slate-800/80 pt-4">
+                <p className="text-xs font-medium text-slate-400">
+                  Core CS Coursework
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-xs text-slate-300">
+                  {PROFILE_INFO.education.coursework.map((course, idx) => (
+                    <span key={course} className="inline-flex items-center gap-2">
+                      <span>{course}</span>
+                      {idx < PROFILE_INFO.education.coursework.length - 1 && (
+                        <span className="text-slate-600" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Beyond Engineering: Personal Interests & Life Layers (Editable Placeholders) */}
+        <div className="mt-16 border-t border-slate-800/70 pt-14">
+          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
+                Beyond Engineering · Personal Interests
+              </h3>
+              <p className="mt-1 text-sm text-[#94A3B8]">
+                Different parts of life outside work that shape perspective and creativity.
+              </p>
+            </div>
+            <p className="text-xs text-slate-500">
+              Ready to personalize with your hobbies, schooling stories &amp; interests.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {PERSONAL_INTERESTS.map((interest, idx) => (
+              <motion.article
+                key={interest.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="flex flex-col rounded-xl border border-slate-800/80 bg-[#101B2C]/70 p-6"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span
+                    className="font-mono tabular-nums"
+                    style={{ color: interest.accentColor }}
+                  >
+                    {interest.index}
+                  </span>
+                  <span className="text-slate-400">{interest.category}</span>
+                </div>
+                <h4 className="font-display mt-3 text-base font-semibold text-[#F8FAFC]">
+                  {interest.title}
+                </h4>
+                <p
+                  className={`mt-2 text-sm leading-relaxed ${
+                    interest.isPlaceholder
+                      ? 'italic text-slate-400'
+                      : 'text-[#94A3B8]'
+                  }`}
+                >
+                  {interest.description}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+
+        {/* Professional & Academic Journey Timeline */}
+        <div className="mt-16 border-t border-slate-800/70 pt-14">
+          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
+              Engineering Journey
+            </h3>
+            <p className="text-xs text-slate-500">
+              Conceptual layers reflect your personal and technical evolution, not a 5G protocol stack.
+            </p>
+          </div>
+
+          <div className="relative grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div
+              className="pointer-events-none absolute inset-x-4 top-[13px] hidden h-px bg-slate-800 lg:block"
+              aria-hidden="true"
+            />
+
+            {JOURNEY_TIMELINE.map((item, idx) => (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="relative flex flex-col pt-1"
+              >
+                <div className="mb-4 flex items-center gap-3">
+                  <span
+                    className="relative z-10 h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-[#080D18]"
+                    style={{ backgroundColor: item.accent }}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-slate-400 tabular-nums">
+                    {item.period}
+                  </span>
+                </div>
+
+                <h4 className="font-display text-base font-semibold text-[#F8FAFC]">
+                  {item.title}
+                </h4>
+                <p className="mt-0.5 text-xs font-medium text-[#22D3EE]/90">
+                  {item.organization}
+                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                  {item.description}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
