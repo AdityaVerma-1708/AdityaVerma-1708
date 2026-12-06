@@ -78,7 +78,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04070F]/85 p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-scrim)] p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="resume-modal-title"
@@ -89,18 +89,18 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0D1626] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-2xl"
           >
             {/* Modal Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-6 py-4">
               <div>
                 <h2
                   id="resume-modal-title"
-                  className="font-display text-lg font-semibold text-[#F8FAFC]"
+                  className="font-display text-lg font-semibold text-[var(--ink-primary)]"
                 >
                   Resume Preview
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--ink-muted)]">
                   Replace bracketed placeholders with final dates &amp; links or link your hosted PDF.
                 </p>
               </div>
@@ -109,16 +109,19 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#101B2C] px-3.5 py-1.5 text-xs font-medium text-slate-200 whitespace-nowrap transition-colors hover:border-slate-500 hover:text-white"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-body)] whitespace-nowrap transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                 >
-                  <Printer className="h-3.5 w-3.5 text-[#60A5FA]" aria-hidden="true" />
+                  <Printer
+                    className="h-3.5 w-3.5 text-[var(--accent-blue)]"
+                    aria-hidden="true"
+                  />
                   <span>Print / PDF</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleDownloadText}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#22D3EE] px-3.5 py-1.5 text-xs font-semibold text-[#080D18] whitespace-nowrap transition-colors hover:bg-[#67E8F9]"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[var(--accent-teal)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-teal-ink)] whitespace-nowrap transition-colors hover:bg-[var(--accent-teal-hover)]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Download (.txt)</span>
@@ -127,7 +130,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#101B2C] text-slate-300 transition-colors hover:border-slate-600 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                   aria-label="Close resume preview"
                 >
                   <X className="h-4 w-4" />
@@ -140,14 +143,14 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               id="printable-resume"
               className="overflow-y-auto p-6 text-sm sm:p-8"
             >
-              <div className="border-b border-slate-800 pb-5">
-                <h3 className="font-display text-2xl font-bold text-[#F8FAFC]">
+              <div className="border-b border-[var(--border-hairline)] pb-5">
+                <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
                   {PROFILE_INFO.name}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#22D3EE]">
+                <p className="mt-1 text-sm font-medium text-[var(--accent-teal)]">
                   {PROFILE_INFO.designation} · {PROFILE_INFO.company}
                 </p>
-                <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-slate-400">
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[var(--ink-muted)]">
                   <span>{PROFILE_INFO.contact.email}</span>
                   <span aria-hidden="true">·</span>
                   <span>{PROFILE_INFO.contact.linkedinLabel}</span>
@@ -158,33 +161,33 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
               <div className="mt-6 space-y-6">
                 <div>
-                  <h4 className="font-mono text-xs font-medium text-[#60A5FA]">
+                  <h4 className="font-mono text-xs font-medium text-[var(--accent-blue)]">
                     Summary
                   </h4>
-                  <p className="mt-2 leading-relaxed text-slate-300">
+                  <p className="mt-2 leading-relaxed text-[var(--ink-body)]">
                     {PROFILE_INFO.heroDescription}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs font-medium text-[#22D3EE]">
+                  <h4 className="font-mono text-xs font-medium text-[var(--accent-teal)]">
                     Experience
                   </h4>
                   <div className="mt-3 space-y-4">
                     {EXPERIENCE_ITEMS.map((exp) => (
                       <div
                         key={exp.id}
-                        className="border-t border-slate-800/70 pt-3 first:border-t-0 first:pt-0"
+                        className="border-t border-[var(--border-subtle)] pt-3 first:border-t-0 first:pt-0"
                       >
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <p className="font-display font-semibold text-[#F8FAFC]">
+                          <p className="font-display font-semibold text-[var(--ink-primary)]">
                             {exp.role} — {exp.company}
                           </p>
-                          <span className="font-mono text-xs text-slate-400 tabular-nums">
+                          <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
                             {exp.period}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
                           {exp.summary}
                         </p>
                       </div>
@@ -193,13 +196,13 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs font-medium text-[#A78BFA]">
+                  <h4 className="font-mono text-xs font-medium text-[var(--accent-amber)]">
                     Technical Skills
                   </h4>
-                  <div className="mt-2.5 space-y-2 text-xs text-slate-300">
+                  <div className="mt-2.5 space-y-2 text-xs text-[var(--ink-body)]">
                     {SKILL_CATEGORIES.map((cat) => (
                       <p key={cat.id}>
-                        <span className="font-semibold text-[#F8FAFC]">
+                        <span className="font-semibold text-[var(--ink-primary)]">
                           {cat.title}:{' '}
                         </span>
                         {cat.items.map((i) => i.name).join(', ')}
@@ -209,13 +212,13 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs font-medium text-slate-400">
+                  <h4 className="font-mono text-xs font-medium text-[var(--ink-muted)]">
                     Education
                   </h4>
-                  <p className="mt-1.5 font-medium text-[#F8FAFC]">
+                  <p className="mt-1.5 font-medium text-[var(--ink-primary)]">
                     {PROFILE_INFO.education.degree}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                  <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                     {PROFILE_INFO.education.institution} · {PROFILE_INFO.education.period}
                   </p>
                 </div>

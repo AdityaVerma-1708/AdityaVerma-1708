@@ -9,6 +9,7 @@ interface NetworkConnectionsProps {
   hoveredLayerId: NetworkLayerId | null;
   connectionsReveal: number; // 0..1
   gridReveal: number; // 0..1
+  theme: 'dark' | 'light';
   layerOffsetsRef: React.MutableRefObject<Record<NetworkLayerId, number>>;
 }
 
@@ -17,6 +18,7 @@ export function NetworkConnections({
   hoveredLayerId,
   connectionsReveal,
   gridReveal,
+  theme,
   layerOffsetsRef,
 }: NetworkConnectionsProps) {
   const verticalLinesRef = useRef<THREE.LineSegments>(null);
@@ -156,7 +158,7 @@ export function NetworkConnections({
       >
         <lineBasicMaterial
           ref={gridMatRef}
-          color="#334155"
+          color={theme === 'light' ? '#94A3B8' : '#334155'}
           transparent
           opacity={0}
           depthWrite={false}

@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion, useInView } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import {
   Check,
   Copy,
@@ -8,29 +8,75 @@ import {
   Instagram,
   Linkedin,
   Mail,
+  Radio,
   RotateCcw,
   Send,
   Smartphone,
 } from 'lucide-react';
-import { PACKET_SEGMENTS, PROFILE_INFO } from '../data/about';
+import { PROFILE_INFO } from '../data/about';
 import { SectionHeading } from './ui/SectionHeading';
 
 interface ContactSectionProps {
   onOpenResume: () => void;
 }
 
+type HopStage = 'tx' | 'ran' | 'rx';
+
+const STAGE_FRAMES: Record<
+  HopStage,
+  {
+    title: string;
+    detail: string;
+    blocks: { id: string; label: string; color: string; isPayload?: boolean }[];
+  }
+> = {
+  tx: {
+    title: '1. TX Encapsulation (Source UE → Uu Uplink)',
+    detail: 'Prepending Layer 2 (PDCP / RLC / MAC) headers around the profile payload.',
+    blocks: [
+      { id: 'mac', label: 'MAC / RLC', color: '#14B8A6' },
+      { id: 'pdcp', label: 'PDCP / IP', color: '#3B82F6' },
+      { id: 'data', label: 'AV. Payload', color: '#1E293B', isPayload: true },
+    ],
+  },
+  ran: {
+    title: '2. RAN & Transport Relay (gNB → Core UPF)',
+    detail: 'Forwarding across Layer 2 transport & N3/GTP-U tunnel toward the serving gNB.',
+    blocks: [
+      { id: 'gtpu', label: 'GTP-U / N3', color: '#F59E0B' },
+      { id: 'pdcp', label: 'IP / Profile', color: '#3B82F6' },
+      { id: 'data', label: 'AV. Payload', color: '#1E293B', isPayload: true },
+    ],
+  },
+  rx: {
+    title: '3. RX Decapsulation (Downlink Uu → Receiver UE)',
+    detail: 'Stripping transport & Layer 2 headers cleanly on reception — ready to connect.',
+    blocks: [
+      { id: 'app', label: 'App Ready · Connect with Aditya', color: '#F59E0B' },
+    ],
+  },
+};
+
 export function ContactSection({ onOpenResume }: ContactSectionProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [transmissionKey, setTransmissionKey] = useState(0);
-  const [delivered, setDelivered] = useState(false);
+  const [hopStage, setHopStage] = useState<HopStage>('tx');
 
   const stageRef = useRef<HTMLDivElement>(null);
   const stageInView = useInView(stageRef, { once: true, amount: 0.35 });
 
-  const payloadHeaders = PACKET_SEGMENTS.filter((seg) => seg.id !== 'contact');
+  useEffect(() => {
+    if (!stageInView) return;
+    setHopStage('tx');
+    const t1 = window.setTimeout(() => setHopStage('ran'), 950);
+    const t2 = window.setTimeout(() => setHopStage('rx'), 1950);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [stageInView, transmissionKey]);
 
   const handleReplay = () => {
-    setDelivered(false);
     setTransmissionKey((prev) => prev + 1);
   };
 
@@ -49,6 +95,9 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
     }
   };
 
+  const activeFrame = STAGE_FRAMES[hopStage];
+  const delivered = hopStage === 'rx';
+
   const contactItems = [
     {
       id: 'email',
@@ -56,7 +105,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
       value: PROFILE_INFO.contact.email,
       note: 'Placeholder address — replace with your personal email',
       icon: Mail,
-      accent: '#22D3EE',
+      accent: 'var(--accent-teal)',
     },
     {
       id: 'linkedin',
@@ -64,7 +113,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
       value: PROFILE_INFO.contact.linkedinLabel,
       note: 'Professional profile placeholder — add your LinkedIn handle',
       icon: Linkedin,
-      accent: '#60A5FA',
+      accent: 'var(--accent-blue)',
     },
     {
       id: 'github',
@@ -72,7 +121,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
       value: PROFILE_INFO.contact.githubLabel,
       note: 'Code & repositories placeholder — add your GitHub handle',
       icon: Github,
-      accent: '#A78BFA',
+      accent: 'var(--ink-primary)',
     },
     {
       id: 'instagram',
@@ -80,7 +129,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
       value: PROFILE_INFO.contact.instagramLabel,
       note: 'Social profile placeholder — add your Instagram handle',
       icon: Instagram,
-      accent: '#F472B6',
+      accent: 'var(--accent-amber)',
     },
   ];
 
@@ -88,172 +137,203 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden border-t border-slate-800/70 bg-[#0B1220] pb-20 pt-20 sm:pb-24 sm:pt-28"
+      className="relative overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface-soft)] pb-16 pt-20 sm:pb-20 sm:pt-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div id="contact-heading">
             <SectionHeading
               index="06"
-              eyebrow="Contact · Packet Delivery & Handshake"
-              packetHeader="Transmit TX · Aditya → You"
+              eyebrow="Contact · End-to-End Delivery & Handshake"
+              packetHeader="UE-1 → gNB / Core → UE-2"
               title="Complete the connection."
-              description="Every section you scrolled through assembled into one profile packet — now delivered from my device to yours. Pick a channel below to say hello."
-              accentColor="#22D3EE"
+              description="From TX encapsulation at my device, through the RAN and transport network, to clean RX decapsulation on yours — pick a channel below to connect."
+              accentColor="var(--accent-teal)"
             />
           </div>
 
           <button
             type="button"
             onClick={onOpenResume}
-            className="inline-flex min-h-[44px] w-fit items-center gap-2.5 rounded-lg bg-[#22D3EE] px-6 py-2.5 text-sm font-semibold text-[#080D18] whitespace-nowrap transition-colors hover:bg-[#67E8F9]"
+            className="inline-flex min-h-[44px] w-fit items-center gap-2.5 rounded-lg bg-[var(--accent-teal)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-teal-ink)] whitespace-nowrap transition-colors hover:bg-[var(--accent-teal-hover)]"
           >
             <FileDown className="h-4 w-4" aria-hidden="true" />
             <span>View &amp; Download Resume</span>
           </button>
         </div>
 
-        {/* Interactive Node-to-Node Packet Transmission Stage (Aditya -> Visitor) */}
+        {/* 3GPP-Accurate 3-Hop Cellular End-to-End Transmission Stage */}
         <div
           ref={stageRef}
-          className="mt-12 overflow-hidden rounded-2xl border border-slate-800/90 bg-[#080E1B] p-6 sm:p-8"
+          className="mt-12 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-xs sm:p-8"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
             <div className="flex items-center gap-2.5 text-xs">
-              <Send className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
-              <span className="font-mono text-slate-300">
-                End-to-End Portfolio Packet Transmission
+              <Send className="h-3.5 w-3.5 text-[var(--accent-teal)]" aria-hidden="true" />
+              <span className="font-mono text-[var(--ink-body)]">
+                5G End-to-End Flow: TX Encapsulation → gNB / Transport → RX Decapsulation
               </span>
             </div>
 
             <button
               type="button"
               onClick={handleReplay}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#101B2C] px-3 py-1.5 text-xs font-medium text-slate-300 whitespace-nowrap transition-colors hover:border-slate-500 hover:text-white"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-3 py-1.5 text-xs font-medium text-[var(--ink-body)] whitespace-nowrap transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
-              <RotateCcw className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
-              <span>Replay Transmission</span>
+              <RotateCcw className="h-3.5 w-3.5 text-[var(--accent-teal)]" aria-hidden="true" />
+              <span>Replay Flow</span>
             </button>
           </div>
 
-          {/* Source Node -> Animated Channel -> Destination Node */}
-          <div className="mt-7 grid grid-cols-1 items-center gap-6 md:grid-cols-12">
-            {/* Source Node: Aditya Verma */}
-            <div className="flex items-center gap-3.5 rounded-xl border border-slate-800 bg-[#101B2C]/85 p-4 md:col-span-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#22D3EE]/40 bg-[#080D18] text-[#22D3EE]">
+          {/* 3-Node Row: Source UE -> gNB / RAN & Core -> Receiver UE */}
+          <div className="mt-7 grid grid-cols-1 items-center gap-4 lg:grid-cols-11">
+            {/* Node 1: Source UE */}
+            <div
+              className={`flex items-center gap-3 rounded-xl border p-4 transition-colors lg:col-span-3 ${
+                hopStage === 'tx'
+                  ? 'border-[var(--accent-teal)] bg-[var(--bg-card-muted)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-card-muted)]/60'
+              }`}
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-teal)]/45 bg-[var(--bg-card)] text-[var(--accent-teal)]">
                 <Smartphone className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="font-mono text-[11px] text-[#22D3EE]">
-                  Sender · AV.
+                <p className="font-mono text-[10px] text-[var(--accent-teal)]">
+                  Source UE · TX
                 </p>
-                <p className="font-display truncate text-sm font-semibold text-[#F8FAFC]">
+                <p className="font-display truncate text-sm font-semibold text-[var(--ink-primary)]">
                   Aditya Verma
                 </p>
-                <p className="text-[11px] text-slate-400">
-                  6 headers encapsulated
+                <p className="text-[11px] text-[var(--ink-muted)]">
+                  Encapsulates L2 / IP
                 </p>
               </div>
             </div>
 
-            {/* Animated Wireless / Optical Transmission Track */}
-            <div className="relative flex flex-col items-center justify-center py-4 md:col-span-6">
-              {/* Base channel rail */}
-              <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-slate-800">
+            {/* Uplink Uu Channel */}
+            <div className="flex flex-col items-center justify-center py-1 lg:col-span-1">
+              <div className="relative h-[2px] w-full overflow-hidden bg-[var(--border-hairline)]">
                 {stageInView && (
                   <motion.div
-                    key={`beam-${transmissionKey}`}
+                    key={`ul-${transmissionKey}`}
                     initial={{ x: '-100%' }}
                     animate={{ x: '100%' }}
-                    transition={{
-                      duration: 1.65,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="h-full w-1/2 bg-gradient-to-r from-transparent via-[#22D3EE] to-[#A78BFA]"
+                    transition={{ duration: 0.9, ease: 'easeInOut' }}
+                    className="h-full w-full bg-gradient-to-r from-transparent via-[var(--accent-teal)] to-transparent"
                   />
                 )}
               </div>
+              <span className="mt-1.5 font-mono text-[10px] text-[var(--ink-muted)] whitespace-nowrap">
+                Uu (UL)
+              </span>
+            </div>
 
-              {/* Moving Encapsulated Multi-Header Packet */}
-              <div className="relative mt-4 h-11 w-full overflow-hidden">
-                {stageInView && (
-                  <motion.div
-                    key={`packet-${transmissionKey}`}
-                    initial={{ left: '0%', x: '0%', opacity: 0.25 }}
-                    animate={{ left: '100%', x: '-100%', opacity: 1 }}
-                    transition={{
-                      duration: 1.85,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    onAnimationComplete={() => setDelivered(true)}
-                    className="absolute top-0 flex items-center gap-0.5 rounded-lg border border-slate-600/80 bg-[#111C2D] p-1 shadow-lg"
-                  >
-                    {payloadHeaders.map((seg) => (
-                      <span
-                        key={seg.id}
-                        className="flex h-7 items-center rounded px-1.5 font-mono text-[10px] font-medium text-[#080D18]"
-                        style={{ backgroundColor: seg.color }}
-                      >
-                        {seg.headerCode}
-                      </span>
-                    ))}
-                  </motion.div>
-                )}
+            {/* Node 2: gNB / RAN & Transport Core */}
+            <div
+              className={`flex items-center gap-3 rounded-xl border p-4 transition-colors lg:col-span-3 ${
+                hopStage === 'ran'
+                  ? 'border-[var(--accent-blue)] bg-[var(--bg-card-muted)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-card-muted)]/60'
+              }`}
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-blue)]/45 bg-[var(--bg-card)] text-[var(--accent-blue)]">
+                <Radio className="h-5 w-5" aria-hidden="true" />
               </div>
-
-              {/* Encapsulated Header Breakdown Legend */}
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-slate-400">
-                {payloadHeaders.map((seg, idx) => (
-                  <span key={seg.id} className="inline-flex items-center gap-1.5">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: seg.color }}
-                      aria-hidden="true"
-                    />
-                    <span>{seg.shortLabel}</span>
-                    {idx < payloadHeaders.length - 1 && (
-                      <span className="text-slate-600" aria-hidden="true">
-                        /
-                      </span>
-                    )}
-                  </span>
-                ))}
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] text-[var(--accent-blue)]">
+                  RAN &amp; Transport
+                </p>
+                <p className="font-display truncate text-sm font-semibold text-[var(--ink-primary)]">
+                  gNB · L2 &amp; UPF
+                </p>
+                <p className="text-[11px] text-[var(--ink-muted)]">
+                  F1-U / N3 forwarding
+                </p>
               </div>
             </div>
 
-            {/* Destination Node: Visitor */}
-            <motion.div
-              animate={{
-                borderColor: delivered
-                  ? 'rgba(167, 139, 250, 0.65)'
-                  : 'rgba(30, 41, 59, 1)',
-              }}
-              transition={{ duration: 0.35 }}
-              className="flex items-center gap-3.5 rounded-xl border bg-[#101B2C]/85 p-4 md:col-span-3"
+            {/* Downlink Uu Channel */}
+            <div className="flex flex-col items-center justify-center py-1 lg:col-span-1">
+              <div className="relative h-[2px] w-full overflow-hidden bg-[var(--border-hairline)]">
+                {stageInView && (
+                  <motion.div
+                    key={`dl-${transmissionKey}`}
+                    initial={{ x: '-100%' }}
+                    animate={{ x: '100%' }}
+                    transition={{ duration: 0.9, delay: 1.0, ease: 'easeInOut' }}
+                    className="h-full w-full bg-gradient-to-r from-transparent via-[var(--accent-amber)] to-transparent"
+                  />
+                )}
+              </div>
+              <span className="mt-1.5 font-mono text-[10px] text-[var(--ink-muted)] whitespace-nowrap">
+                Uu (DL)
+              </span>
+            </div>
+
+            {/* Node 3: Receiver UE */}
+            <div
+              className={`flex items-center gap-3 rounded-xl border p-4 transition-colors lg:col-span-3 ${
+                delivered
+                  ? 'border-[var(--accent-amber)] bg-[var(--bg-card-muted)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-card-muted)]/60'
+              }`}
             >
               <div
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border bg-[#080D18] transition-colors duration-300 ${
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border bg-[var(--bg-card)] transition-colors ${
                   delivered
-                    ? 'border-[#A78BFA]/60 text-[#A78BFA]'
-                    : 'border-slate-700 text-slate-400'
+                    ? 'border-[var(--accent-amber)]/60 text-[var(--accent-amber)]'
+                    : 'border-[var(--border-hairline)] text-[var(--ink-muted)]'
                 }`}
               >
                 <Smartphone className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="font-mono text-[11px] text-[#A78BFA]">
-                  Receiver · You
+                <p className="font-mono text-[10px] text-[var(--accent-amber)]">
+                  Receiver UE · RX
                 </p>
-                <p className="font-display truncate text-sm font-semibold text-[#F8FAFC]">
-                  {delivered ? 'Packet Delivered' : 'Receiving Packet'}
+                <p className="font-display truncate text-sm font-semibold text-[var(--ink-primary)]">
+                  {delivered ? 'Decapsulated · You' : 'Visitor Device'}
                 </p>
-                <p className="text-[11px] text-slate-400">
-                  {delivered
-                    ? 'Ready to connect below'
-                    : 'Awaiting handshake...'}
+                <p className="text-[11px] text-[var(--ink-muted)]">
+                  {delivered ? 'Ready to connect' : 'Awaiting downlink...'}
                 </p>
               </div>
-            </motion.div>
+            </div>
+          </div>
+
+          {/* Live Packet Frame Inspector */}
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] p-4 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <p className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
+                {activeFrame.title}
+              </p>
+              <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                {activeFrame.detail}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {activeFrame.blocks.map((blk) => (
+                  <motion.span
+                    key={`${hopStage}-${blk.id}`}
+                    layout
+                    initial={{ opacity: 0, x: -10, scale: 0.9 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    exit={{ opacity: 0, x: 10, scale: 0.85 }}
+                    transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+                    className="rounded-md px-2.5 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap"
+                    style={{
+                      backgroundColor: blk.color,
+                      color: blk.isPayload ? '#F8FAFC' : '#090D12',
+                    }}
+                  >
+                    {blk.label}
+                  </motion.span>
+                ))}
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 
@@ -269,35 +349,35 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="flex flex-col justify-between gap-4 rounded-xl border border-slate-800/90 bg-[#111C2D] p-5 transition-colors hover:border-slate-700 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5 shadow-xs transition-colors hover:border-[var(--border-strong)] sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 items-start gap-4">
                   <div
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-[#0B1323]"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)]"
                     style={{ color: item.accent }}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-slate-400">
+                    <p className="text-xs font-medium text-[var(--ink-muted)]">
                       {item.label}
                     </p>
-                    <p className="mt-0.5 truncate font-mono text-sm text-[#F8FAFC]">
+                    <p className="mt-0.5 truncate font-mono text-sm text-[var(--ink-primary)]">
                       {item.value}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">{item.note}</p>
+                    <p className="mt-1 text-xs text-[var(--ink-muted)]">{item.note}</p>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handleCopy(item.id, item.value)}
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-[#101B2C] px-3.5 py-2 text-xs font-medium text-slate-200 whitespace-nowrap transition-colors hover:border-slate-500 hover:text-white"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-3.5 py-2 text-xs font-medium text-[var(--ink-body)] whitespace-nowrap transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                 >
                   {isCopied ? (
                     <>
                       <Check
-                        className="h-3.5 w-3.5 text-[#22D3EE]"
+                        className="h-3.5 w-3.5 text-[var(--accent-teal)]"
                         aria-hidden="true"
                       />
                       <span>Copied</span>
@@ -305,7 +385,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                   ) : (
                     <>
                       <Copy
-                        className="h-3.5 w-3.5 text-slate-400"
+                        className="h-3.5 w-3.5 text-[var(--ink-muted)]"
                         aria-hidden="true"
                       />
                       <span>Copy</span>

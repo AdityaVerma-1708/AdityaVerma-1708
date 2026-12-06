@@ -7,7 +7,7 @@ export function LearningSection() {
     <section
       id="learning"
       aria-labelledby="learning-heading"
-      className="relative border-t border-slate-800/70 bg-[#080D18] py-20 sm:py-28"
+      className="relative border-t border-[var(--border-hairline)] bg-transparent py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div id="learning-heading">
@@ -17,7 +17,7 @@ export function LearningSection() {
             packetHeader="Header H6 · Ongoing Learning"
             title="Ongoing learning & future directions."
             description="Areas I am actively studying to deepen my grasp of intelligent wireless networks, cloud-native systems, and reliable generative AI software."
-            accentColor="#22D3EE"
+            accentColor="var(--accent-teal)"
           />
         </div>
 
@@ -29,27 +29,27 @@ export function LearningSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="flex flex-col rounded-xl border border-slate-800/80 bg-[#101B2C]/75 p-6 sm:p-7"
+              className="flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-xs sm:p-7"
             >
               <div className="flex items-center justify-between gap-4 text-xs">
                 <span
-                  className="font-mono tabular-nums"
+                  className="font-mono font-semibold tabular-nums"
                   style={{ color: topic.accentColor }}
                 >
                   {topic.index}
                 </span>
-                <span className="text-slate-400">{topic.domain}</span>
+                <span className="text-[var(--ink-muted)]">{topic.domain}</span>
               </div>
 
-              <h3 className="font-display mt-3 text-xl font-semibold text-[#F8FAFC]">
+              <h3 className="font-display mt-3 text-xl font-semibold text-[var(--ink-primary)]">
                 {topic.title}
               </h3>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {topic.summary}
               </p>
 
-              <ul className="mt-5 space-y-2 border-t border-slate-800/75 pt-4 text-xs text-slate-300">
+              <ul className="mt-5 space-y-2 border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--ink-body)]">
                 {topic.focusPoints.map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <span

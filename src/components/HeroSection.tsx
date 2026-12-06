@@ -9,11 +9,16 @@ import { usePrefersReducedMotion } from './network/webglUtils';
 const LazyNetworkCanvas = lazy(() => import('./network/NetworkCanvas'));
 
 interface HeroSectionProps {
+  theme: 'dark' | 'light';
   onNavigate: (id: NavSectionId) => void;
   onOpenResume: () => void;
 }
 
-export function HeroSection({ onNavigate, onOpenResume }: HeroSectionProps) {
+export function HeroSection({
+  theme,
+  onNavigate,
+  onOpenResume,
+}: HeroSectionProps) {
   const [selectedLayerId, setSelectedLayerId] = useState<NetworkLayerId | null>(null);
   const [hoveredLayerId, setHoveredLayerId] = useState<NetworkLayerId | null>(null);
   const [resetSignal, setResetSignal] = useState(0);
@@ -29,7 +34,6 @@ export function HeroSection({ onNavigate, onOpenResume }: HeroSectionProps) {
     setResetSignal((n) => n + 1);
   }, []);
 
-  // Support Escape key to reset selected 3D layer back to full overview
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && selectedLayerId !== null) {
@@ -44,15 +48,15 @@ export function HeroSection({ onNavigate, onOpenResume }: HeroSectionProps) {
     <section
       id="home"
       aria-label="Introduction and interactive 3D engineering network"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#080D18] pt-16"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[var(--bg-canvas)] pt-16"
     >
-      {/* Subtle architectural background grid with soft radial vignette */}
+      {/* Subtle architectural background grid with soft radial illumination */}
       <div
-        className="pointer-events-none absolute inset-0 bg-network-grid opacity-70"
+        className="pointer-events-none absolute inset-0 bg-network-grid opacity-75"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_45%,rgba(34,211,238,0.08),transparent_58%),radial-gradient(ellipse_at_24%_30%,rgba(167,139,250,0.06),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_45%,rgba(20,184,166,0.08),transparent_58%),radial-gradient(ellipse_at_24%_30%,rgba(245,158,11,0.06),transparent_55%)]"
         aria-hidden="true"
       />
 
@@ -67,10 +71,9 @@ export function HeroSection({ onNavigate, onOpenResume }: HeroSectionProps) {
         </div>
 
         {/* Right Column: Interactive 3D Four-Layer Network Architecture */}
-        <div className="relative h-[440px] w-full overflow-hidden rounded-2xl border border-slate-800/80 bg-[#080D18] sm:h-[520px] lg:col-span-7 lg:h-[calc(100vh-7.5rem)] lg:max-h-[760px] lg:min-h-[560px]">
-          {/* Subtle top-left conceptual legend (clean static text, no pulsing dots) */}
+        <div className="relative h-[440px] w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] sm:h-[520px] lg:col-span-7 lg:h-[calc(100vh-7.5rem)] lg:max-h-[760px] lg:min-h-[560px]">
           <div className="pointer-events-none absolute left-4 top-3.5 z-20 flex flex-col gap-0.5 sm:left-5 sm:top-4">
-            <span className="font-mono text-[11px] tracking-wide text-slate-400">
+            <span className="font-mono text-[11px] tracking-wide text-[var(--ink-secondary)]">
               Conceptual Architecture · Drag to orbit · Select a layer
             </span>
           </div>
@@ -80,6 +83,7 @@ export function HeroSection({ onNavigate, onOpenResume }: HeroSectionProps) {
               <NetworkFallback
                 selectedLayerId={selectedLayerId}
                 hoveredLayerId={hoveredLayerId}
+                theme={theme}
                 onHoverLayer={setHoveredLayerId}
                 onSelectLayer={handleSelectLayer}
                 reason="Initializing interactive 3D architecture..."
@@ -90,6 +94,7 @@ export function HeroSection({ onNavigate, onOpenResume }: HeroSectionProps) {
               selectedLayerId={selectedLayerId}
               hoveredLayerId={hoveredLayerId}
               resetSignal={resetSignal}
+              theme={theme}
               onHoverLayer={setHoveredLayerId}
               onSelectLayer={handleSelectLayer}
             />
@@ -111,7 +116,7 @@ export function HeroSection({ onNavigate, onOpenResume }: HeroSectionProps) {
         <button
           type="button"
           onClick={() => onNavigate('about')}
-          className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 transition-colors hover:text-[#22D3EE]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--accent-teal)]"
         >
           <span>Scroll to watch the portfolio packet flow from Aditya&apos;s UE to yours</span>
           <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />

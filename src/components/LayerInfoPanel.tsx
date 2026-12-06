@@ -29,7 +29,7 @@ export function LayerInfoPanel({
 
   return (
     <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 flex flex-col items-center gap-2 sm:inset-x-5 sm:bottom-4">
-      {/* Contextual Hover Preview (unobtrusive single-line caption) */}
+      {/* Contextual Hover Preview */}
       <AnimatePresence mode="wait">
         {hoveredLayer && (
           <motion.div
@@ -38,7 +38,7 @@ export function LayerInfoPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.16 }}
-            className="pointer-events-none w-full max-w-xl rounded-xl border border-slate-700/70 bg-[#0B1424]/95 px-4 py-2.5 shadow-lg"
+            className="pointer-events-none w-full max-w-xl rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-overlay)] px-4 py-2.5 shadow-lg"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -47,18 +47,18 @@ export function LayerInfoPanel({
                   style={{ backgroundColor: hoveredLayer.color }}
                   aria-hidden="true"
                 />
-                <span className="font-mono text-xs text-slate-400 tabular-nums">
+                <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
                   Layer {hoveredLayer.index}
                 </span>
-                <span className="font-display text-sm font-semibold text-[#F8FAFC]">
+                <span className="font-display text-sm font-semibold text-[var(--ink-primary)]">
                   {hoveredLayer.title}
                 </span>
               </div>
-              <span className="text-xs text-[#94A3B8]">
+              <span className="text-xs text-[var(--ink-secondary)]">
                 Click layer to inspect
               </span>
             </div>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[var(--ink-secondary)]">
               {hoveredLayer.subtitle}
             </p>
           </motion.div>
@@ -72,13 +72,13 @@ export function LayerInfoPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto w-full max-w-xl rounded-xl border border-slate-700/80 bg-[#0B1424]/96 p-4 shadow-2xl sm:p-5"
+            className="pointer-events-auto w-full max-w-xl rounded-xl border border-[var(--border-strong)] bg-[var(--bg-overlay)] p-4 shadow-2xl sm:p-5"
             role="region"
             aria-label={`${selectedLayer.title} layer details`}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-xs text-slate-400">
+                <div className="flex items-center gap-2 text-xs text-[var(--ink-muted)]">
                   <span
                     className="inline-block h-2 w-2 rounded-full"
                     style={{ backgroundColor: selectedLayer.color }}
@@ -90,7 +90,7 @@ export function LayerInfoPanel({
                   <span aria-hidden="true">·</span>
                   <span>Conceptual Architecture</span>
                 </div>
-                <h2 className="font-display mt-1 text-lg font-semibold text-[#F8FAFC]">
+                <h2 className="font-display mt-1 text-lg font-semibold text-[var(--ink-primary)]">
                   {selectedLayer.title}
                 </h2>
               </div>
@@ -98,7 +98,7 @@ export function LayerInfoPanel({
               <button
                 type="button"
                 onClick={onResetOverview}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-[#101B2C] text-slate-300 transition-colors hover:border-slate-500 hover:text-[#F8FAFC]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                 aria-label="Return to full network overview"
                 title="Reset Overview (Esc)"
               >
@@ -106,17 +106,17 @@ export function LayerInfoPanel({
               </button>
             </div>
 
-            <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
               {selectedLayer.description}
             </p>
 
             {/* Unboxed inline technology list */}
-            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-slate-800/80 pt-3 font-mono text-xs text-slate-300">
+            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[var(--border-hairline)] pt-3 font-mono text-xs text-[var(--ink-body)]">
               {selectedLayer.technologies.map((tech, idx) => (
                 <span key={tech} className="inline-flex items-center gap-2 whitespace-nowrap">
                   <span>{tech}</span>
                   {idx < selectedLayer.technologies.length - 1 && (
-                    <span className="text-slate-600" aria-hidden="true">
+                    <span className="text-[var(--ink-muted)]" aria-hidden="true">
                       ·
                     </span>
                   )}
@@ -128,7 +128,7 @@ export function LayerInfoPanel({
               <button
                 type="button"
                 onClick={() => onNavigateSection(selectedLayer.targetSection)}
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#080D18] whitespace-nowrap transition-opacity hover:opacity-90"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#090D12] whitespace-nowrap transition-opacity hover:opacity-90"
                 style={{ backgroundColor: selectedLayer.color }}
               >
                 <span>{selectedLayer.actionLabel}</span>
@@ -138,7 +138,7 @@ export function LayerInfoPanel({
               <button
                 type="button"
                 onClick={onResetOverview}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#101B2C] px-3.5 py-2 text-xs font-medium text-slate-300 whitespace-nowrap transition-colors hover:border-slate-500 hover:text-[#F8FAFC]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-3.5 py-2 text-xs font-medium text-[var(--ink-body)] whitespace-nowrap transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Full Network Overview</span>
@@ -150,7 +150,7 @@ export function LayerInfoPanel({
 
       {/* Unified Compact Bottom Layer Selector Dock */}
       <div
-        className="pointer-events-auto flex w-full max-w-xl flex-wrap items-center justify-between gap-1.5 rounded-xl border border-slate-800/90 bg-[#0A1221]/95 p-1.5"
+        className="pointer-events-auto flex w-full max-w-xl flex-wrap items-center justify-between gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-overlay)] p-1.5 shadow-md"
         role="toolbar"
         aria-label="Conceptual network layers"
       >
@@ -169,8 +169,8 @@ export function LayerInfoPanel({
                 aria-pressed={isSelected}
                 className={`flex min-h-[36px] flex-1 items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 ${
                   isSelected
-                    ? 'bg-[#16253C] text-[#F8FAFC]'
-                    : 'text-[#94A3B8] hover:bg-[#101B2C] hover:text-[#F8FAFC]'
+                    ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 <span
@@ -188,7 +188,7 @@ export function LayerInfoPanel({
           <button
             type="button"
             onClick={onResetOverview}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-700/70 bg-[#101B2C] px-2.5 py-1.5 text-xs font-medium text-slate-300 whitespace-nowrap transition-colors hover:border-slate-500 hover:text-[#F8FAFC]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-body)] whitespace-nowrap transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             title="Reset camera overview"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />

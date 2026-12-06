@@ -14,7 +14,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative border-t border-slate-800/70 bg-[#080D18] py-20 sm:py-28"
+      className="relative border-t border-[var(--border-hairline)] bg-transparent py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div id="about-heading">
@@ -24,7 +24,7 @@ export function AboutSection() {
             packetHeader="Header H2 · Education & Origins"
             title="A software engineer bridging systems, connectivity and applied AI."
             description="I work as a Software Engineer at Nokia, developing telecommunications software across 5G and 4G LTE platforms while actively exploring artificial intelligence and modern application engineering."
-            accentColor="#7C90AB"
+            accentColor="var(--accent-slate)"
           />
         </div>
 
@@ -35,9 +35,9 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45 }}
-            className="space-y-5 text-[15px] leading-[1.75] text-[#94A3B8] lg:col-span-6"
+            className="space-y-5 text-[15px] leading-[1.75] text-[var(--ink-secondary)] lg:col-span-6"
           >
-            <p className="text-base text-slate-200">
+            <p className="text-base font-medium text-[var(--ink-primary)]">
               My engineering perspective sits across three connected disciplines:
               dependable software engineering, modern telecommunications networking,
               and practical artificial intelligence.
@@ -57,17 +57,22 @@ export function AboutSection() {
             </p>
 
             {/* Three Balanced Pillars */}
-            <div className="mt-8 grid grid-cols-1 gap-6 border-t border-slate-800/80 pt-8 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 border-t border-[var(--border-hairline)] pt-8 sm:grid-cols-3">
               {CORE_PILLARS.map((pillar) => (
                 <div key={pillar.index} className="space-y-2">
                   <div className="flex items-center gap-2 font-mono text-xs tabular-nums">
-                    <span style={{ color: pillar.accent }}>{pillar.index}</span>
-                    <span className="h-px flex-1 bg-slate-800" aria-hidden="true" />
+                    <span className="font-semibold" style={{ color: pillar.accent }}>
+                      {pillar.index}
+                    </span>
+                    <span
+                      className="h-px flex-1 bg-[var(--border-hairline)]"
+                      aria-hidden="true"
+                    />
                   </div>
-                  <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
+                  <h3 className="font-display text-base font-semibold text-[var(--ink-primary)]">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#94A3B8]">
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {pillar.description}
                   </p>
                 </div>
@@ -83,18 +88,18 @@ export function AboutSection() {
             transition={{ duration: 0.45, delay: 0.08 }}
             className="flex flex-col gap-6 lg:col-span-6"
           >
-            <div className="rounded-xl border border-slate-800/90 bg-[#111C2D] p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-xs sm:p-7">
+              <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
                 <div>
-                  <span className="font-mono text-xs text-[#60A5FA]">
+                  <span className="font-mono text-xs text-[var(--accent-blue)]">
                     Education &amp; Schooling
                   </span>
-                  <h3 className="font-display mt-1 text-lg font-semibold text-[#F8FAFC]">
+                  <h3 className="font-display mt-1 text-lg font-semibold text-[var(--ink-primary)]">
                     Academic Progression
                   </h3>
                 </div>
                 <GraduationCap
-                  className="h-4 w-4 text-slate-400"
+                  className="h-4 w-4 text-[var(--ink-muted)]"
                   aria-hidden="true"
                 />
               </div>
@@ -104,34 +109,36 @@ export function AboutSection() {
                   <div
                     key={edu.id}
                     className={
-                      idx > 0 ? 'border-t border-slate-800/70 pt-5' : undefined
+                      idx > 0
+                        ? 'border-t border-[var(--border-subtle)] pt-5'
+                        : undefined
                     }
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span
                         className={
                           idx === 0
-                            ? 'font-medium text-[#22D3EE]'
-                            : 'font-medium text-slate-400'
+                            ? 'font-medium text-[var(--accent-teal)]'
+                            : 'font-medium text-[var(--ink-secondary)]'
                         }
                       >
                         {edu.level}
                       </span>
-                      <span className="font-mono text-slate-500 tabular-nums">
+                      <span className="font-mono text-[var(--ink-muted)] tabular-nums">
                         {edu.period}
                       </span>
                     </div>
-                    <h4 className="font-display mt-1 text-base font-semibold text-[#F8FAFC]">
+                    <h4 className="font-display mt-1 text-base font-semibold text-[var(--ink-primary)]">
                       {edu.title}
                     </h4>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                       {edu.institution}
                     </p>
                     <p
                       className={`mt-1.5 text-xs leading-relaxed ${
                         edu.isPlaceholder
-                          ? 'italic text-slate-500'
-                          : 'text-[#94A3B8]'
+                          ? 'italic text-[var(--ink-muted)]'
+                          : 'text-[var(--ink-secondary)]'
                       }`}
                     >
                       {edu.note}
@@ -140,16 +147,16 @@ export function AboutSection() {
                 ))}
               </div>
 
-              <div className="mt-5 border-t border-slate-800/80 pt-4">
-                <p className="text-xs font-medium text-slate-400">
+              <div className="mt-5 border-t border-[var(--border-hairline)] pt-4">
+                <p className="text-xs font-medium text-[var(--ink-muted)]">
                   Core CS Coursework
                 </p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-xs text-slate-300">
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-xs text-[var(--ink-body)]">
                   {PROFILE_INFO.education.coursework.map((course, idx) => (
                     <span key={course} className="inline-flex items-center gap-2">
                       <span>{course}</span>
                       {idx < PROFILE_INFO.education.coursework.length - 1 && (
-                        <span className="text-slate-600" aria-hidden="true">
+                        <span className="text-[var(--ink-muted)]" aria-hidden="true">
                           ·
                         </span>
                       )}
@@ -161,18 +168,18 @@ export function AboutSection() {
           </motion.div>
         </div>
 
-        {/* Beyond Engineering: Personal Interests & Life Layers (Editable Placeholders) */}
-        <div className="mt-16 border-t border-slate-800/70 pt-14">
+        {/* Beyond Engineering: Personal Interests & Life Layers */}
+        <div className="mt-16 border-t border-[var(--border-hairline)] pt-14">
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
+              <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                 Beyond Engineering · Personal Interests
               </h3>
-              <p className="mt-1 text-sm text-[#94A3B8]">
+              <p className="mt-1 text-sm text-[var(--ink-secondary)]">
                 Different parts of life outside work that shape perspective and creativity.
               </p>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--ink-muted)]">
               Ready to personalize with your hobbies, schooling stories &amp; interests.
             </p>
           </div>
@@ -185,25 +192,25 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="flex flex-col rounded-xl border border-slate-800/80 bg-[#101B2C]/70 p-6"
+                className="flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-xs"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span
-                    className="font-mono tabular-nums"
+                    className="font-mono font-semibold tabular-nums"
                     style={{ color: interest.accentColor }}
                   >
                     {interest.index}
                   </span>
-                  <span className="text-slate-400">{interest.category}</span>
+                  <span className="text-[var(--ink-muted)]">{interest.category}</span>
                 </div>
-                <h4 className="font-display mt-3 text-base font-semibold text-[#F8FAFC]">
+                <h4 className="font-display mt-3 text-base font-semibold text-[var(--ink-primary)]">
                   {interest.title}
                 </h4>
                 <p
                   className={`mt-2 text-sm leading-relaxed ${
                     interest.isPlaceholder
-                      ? 'italic text-slate-400'
-                      : 'text-[#94A3B8]'
+                      ? 'italic text-[var(--ink-muted)]'
+                      : 'text-[var(--ink-secondary)]'
                   }`}
                 >
                   {interest.description}
@@ -214,19 +221,19 @@ export function AboutSection() {
         </div>
 
         {/* Professional & Academic Journey Timeline */}
-        <div className="mt-16 border-t border-slate-800/70 pt-14">
+        <div className="mt-16 border-t border-[var(--border-hairline)] pt-14">
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
+            <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
               Engineering Journey
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--ink-muted)]">
               Conceptual layers reflect your personal and technical evolution, not a 5G protocol stack.
             </p>
           </div>
 
           <div className="relative grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div
-              className="pointer-events-none absolute inset-x-4 top-[13px] hidden h-px bg-slate-800 lg:block"
+              className="pointer-events-none absolute inset-x-4 top-[13px] hidden h-px bg-[var(--border-hairline)] lg:block"
               aria-hidden="true"
             />
 
@@ -241,22 +248,22 @@ export function AboutSection() {
               >
                 <div className="mb-4 flex items-center gap-3">
                   <span
-                    className="relative z-10 h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-[#080D18]"
+                    className="relative z-10 h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-[var(--bg-canvas)]"
                     style={{ backgroundColor: item.accent }}
                     aria-hidden="true"
                   />
-                  <span className="font-mono text-xs text-slate-400 tabular-nums">
+                  <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
                     {item.period}
                   </span>
                 </div>
 
-                <h4 className="font-display text-base font-semibold text-[#F8FAFC]">
+                <h4 className="font-display text-base font-semibold text-[var(--ink-primary)]">
                   {item.title}
                 </h4>
-                <p className="mt-0.5 text-xs font-medium text-[#22D3EE]/90">
+                <p className="mt-0.5 text-xs font-medium text-[var(--accent-teal)]">
                   {item.organization}
                 </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {item.description}
                 </p>
               </motion.article>

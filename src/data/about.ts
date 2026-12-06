@@ -13,7 +13,7 @@ export const PACKET_SEGMENTS: PacketSegmentSpec[] = [
     label: 'Introduction',
     shortLabel: 'Intro',
     summary: 'Identity & overview payload initialized',
-    color: '#22D3EE',
+    color: '#14B8A6',
   },
   {
     id: 'about',
@@ -21,7 +21,7 @@ export const PACKET_SEGMENTS: PacketSegmentSpec[] = [
     label: 'Education & Story',
     shortLabel: 'Education',
     summary: 'Schooling, B.Tech & personal interests',
-    color: '#7C90AB',
+    color: '#7D8DA3',
   },
   {
     id: 'experience',
@@ -29,7 +29,7 @@ export const PACKET_SEGMENTS: PacketSegmentSpec[] = [
     label: 'Experience',
     shortLabel: 'Nokia',
     summary: '5G / 4G LTE & Layer 2 transport work',
-    color: '#22D3EE',
+    color: '#14B8A6',
   },
   {
     id: 'projects',
@@ -37,7 +37,7 @@ export const PACKET_SEGMENTS: PacketSegmentSpec[] = [
     label: 'Projects',
     shortLabel: 'Projects',
     summary: 'Gemini API & software applications',
-    color: '#A78BFA',
+    color: '#F59E0B',
   },
   {
     id: 'skills',
@@ -45,7 +45,7 @@ export const PACKET_SEGMENTS: PacketSegmentSpec[] = [
     label: 'Skills',
     shortLabel: 'Skills',
     summary: 'C++, Python, Telecom, Infra & AI',
-    color: '#60A5FA',
+    color: '#3B82F6',
   },
   {
     id: 'learning',
@@ -53,7 +53,7 @@ export const PACKET_SEGMENTS: PacketSegmentSpec[] = [
     label: 'Exploration',
     shortLabel: 'Learning',
     summary: 'Ongoing learning & future curiosity',
-    color: '#38BDF8',
+    color: '#0D9488',
   },
   {
     id: 'contact',
@@ -61,7 +61,7 @@ export const PACKET_SEGMENTS: PacketSegmentSpec[] = [
     label: 'Connect',
     shortLabel: 'Connect',
     summary: 'Deliver packet & open social channels',
-    color: '#A78BFA',
+    color: '#F59E0B',
   },
 ];
 
@@ -136,7 +136,7 @@ export const PERSONAL_INTERESTS: PersonalInterestItem[] = [
     category: 'Curiosity',
     description:
       'Experimenting with new AI APIs, developer workflows, and creative web interfaces outside day-to-day systems work.',
-    accentColor: '#A78BFA',
+    accentColor: '#F59E0B',
   },
   {
     id: 'interest-personal-1',
@@ -145,7 +145,7 @@ export const PERSONAL_INTERESTS: PersonalInterestItem[] = [
     category: 'Beyond Engineering',
     description:
       '[Editable Placeholder: Share a hobby, sport, or routine that keeps you energized outside of engineering.]',
-    accentColor: '#22D3EE',
+    accentColor: '#14B8A6',
     isPlaceholder: true,
   },
   {
@@ -155,7 +155,7 @@ export const PERSONAL_INTERESTS: PersonalInterestItem[] = [
     category: 'Life & Perspective',
     description:
       '[Editable Placeholder: Add personal stories, places, books, or creative interests you want visitors to know you by.]',
-    accentColor: '#60A5FA',
+    accentColor: '#3B82F6',
     isPlaceholder: true,
   },
 ];
@@ -164,21 +164,21 @@ export const CORE_PILLARS = [
   {
     index: '01',
     title: 'Software Engineering',
-    accent: '#60A5FA',
+    accent: '#3B82F6',
     description:
       'Writing maintainable systems software in C++ and Python, working within Linux environments, containerized deployments, and automated CI/CD delivery pipelines.',
   },
   {
     index: '02',
     title: 'Telecommunications & Networking',
-    accent: '#22D3EE',
+    accent: '#14B8A6',
     description:
       'Contributing to 5G and 4G LTE telecommunications software at Nokia, with primary involvement in transport component development at Layer 2 and exposure to AI-RAN features.',
   },
   {
     index: '03',
     title: 'Artificial Intelligence',
-    accent: '#A78BFA',
+    accent: '#F59E0B',
     description:
       'Exploring practical AI integration by building applied tools powered by the Google Gemini API and following how intelligence integrates into modern network architectures.',
   },
@@ -192,7 +192,7 @@ export const JOURNEY_TIMELINE: JourneyMilestone[] = [
     organization: 'Nokia',
     description:
       'Developing telecommunications software across 5G and 4G LTE platforms, primarily focused on Layer 2 transport components with exposure to AI-RAN features.',
-    accent: '#22D3EE',
+    accent: '#14B8A6',
   },
   {
     id: 'nokia-intern',
@@ -201,7 +201,7 @@ export const JOURNEY_TIMELINE: JourneyMilestone[] = [
     organization: 'Nokia',
     description:
       'Transitioned academic computer science foundations into production telecom engineering workflows, Linux tooling, and CI/CD development practices.',
-    accent: '#60A5FA',
+    accent: '#3B82F6',
   },
   {
     id: 'ai-exploration',
@@ -210,7 +210,7 @@ export const JOURNEY_TIMELINE: JourneyMilestone[] = [
     organization: 'Independent Software Projects',
     description:
       'Designing and building practical AI-powered applications using the Google Gemini API, including an AI-powered Cover Letter Generator.',
-    accent: '#A78BFA',
+    accent: '#F59E0B',
   },
   {
     id: 'btech',
@@ -219,7 +219,7 @@ export const JOURNEY_TIMELINE: JourneyMilestone[] = [
     organization: '[University / College Placeholder]',
     description:
       'Built strong fundamentals in data structures, algorithms, operating systems, DBMS, and object-oriented software engineering.',
-    accent: '#7C90AB',
+    accent: '#7D8DA3',
   },
 ];
 
@@ -236,7 +236,7 @@ export const LEARNING_TOPICS: LearningTopic[] = [
       'Data-driven transport efficiency in 5G-Advanced',
       'Interplay between deterministic telecom software and ML inference',
     ],
-    accentColor: '#22D3EE',
+    accentColor: '#14B8A6',
   },
   {
     id: 'applied-ai',
@@ -250,7 +250,7 @@ export const LEARNING_TOPICS: LearningTopic[] = [
       'Context-aware assistant interfaces & document tools',
       'Evaluating latency, reliability, and clean API integration',
     ],
-    accentColor: '#A78BFA',
+    accentColor: '#F59E0B',
   },
   {
     id: 'cloud-native-systems',
@@ -264,7 +264,7 @@ export const LEARNING_TOPICS: LearningTopic[] = [
       'Linux networking, diagnostics, and systems performance',
       'Automated testing and continuous integration pipelines',
     ],
-    accentColor: '#60A5FA',
+    accentColor: '#3B82F6',
   },
   {
     id: 'modern-cpp',
@@ -278,6 +278,6 @@ export const LEARNING_TOPICS: LearningTopic[] = [
       'Concurrency fundamentals and deterministic transport logic',
       'Bridging low-level systems with higher-level automation in Python',
     ],
-    accentColor: '#94A3B8',
+    accentColor: '#64748B',
   },
 ];

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { FileDown, Menu, X } from 'lucide-react';
+import { FileDown, Menu, Moon, Sun, X } from 'lucide-react';
 import type { NavSectionId } from '../types/portfolio';
 
 const NAV_LINKS: { id: NavSectionId; label: string }[] = [
@@ -14,11 +14,19 @@ const NAV_LINKS: { id: NavSectionId; label: string }[] = [
 
 interface NavbarProps {
   activeSection: NavSectionId;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
   onNavigate: (id: NavSectionId) => void;
   onOpenResume: () => void;
 }
 
-export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps) {
+export function Navbar({
+  activeSection,
+  theme,
+  onToggleTheme,
+  onNavigate,
+  onOpenResume,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -46,7 +54,7 @@ export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps)
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? 'border-b border-slate-800/80 bg-[#080D18]/95'
+          ? 'border-b border-[var(--border-hairline)] bg-[var(--bg-overlay)]'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
@@ -58,10 +66,10 @@ export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps)
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="font-display text-xl font-bold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 transition-opacity hover:opacity-85"
+          className="font-display text-xl font-bold tracking-tight text-[var(--ink-primary)] whitespace-nowrap shrink-0 transition-opacity hover:opacity-85"
           aria-label="Aditya Verma Home"
         >
-          AV<span className="text-[#22D3EE]">.</span>
+          AV<span className="text-[var(--accent-teal)]">.</span>
         </a>
 
         {/* Zone 2: Clean single-line text links */}
@@ -84,15 +92,15 @@ export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps)
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
-                    ? 'text-[#F8FAFC]'
-                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                    ? 'text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-underline"
-                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#22D3EE]"
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[var(--accent-teal)]"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
@@ -101,21 +109,46 @@ export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps)
           })}
         </nav>
 
-        {/* Zone 3: Primary Resume CTA & Mobile Toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme Toggle + Resume CTA & Mobile Toggle */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            aria-label={
+              theme === 'dark'
+                ? 'Switch to light theme'
+                : 'Switch to dark theme'
+            }
+            title={
+              theme === 'dark'
+                ? 'Switch to light mode'
+                : 'Switch to dark mode'
+            }
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-[var(--accent-amber)]" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4 text-[var(--accent-blue)]" aria-hidden="true" />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={onOpenResume}
-            className="hidden items-center gap-2 rounded-lg border border-[#22D3EE]/40 bg-[#101B2C] px-4 py-2 text-xs font-semibold text-[#F8FAFC] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#22D3EE] hover:bg-[#15243A] md:inline-flex"
+            className="hidden items-center gap-2 rounded-lg border border-[var(--accent-teal)]/50 bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[var(--accent-teal)] hover:bg-[var(--bg-card-muted)] md:inline-flex"
           >
-            <FileDown className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+            <FileDown
+              className="h-3.5 w-3.5 text-[var(--accent-teal)]"
+              aria-hidden="true"
+            />
             <span>Resume</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-[#101B2C] text-[#F8FAFC] transition-colors hover:border-slate-700 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] md:hidden"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -133,7 +166,7 @@ export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps)
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
             aria-label="Mobile Navigation"
-            className="border-t border-slate-800/80 bg-[#0A1120] px-5 pb-6 pt-4 md:hidden"
+            className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 pb-6 pt-4 md:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => {
@@ -148,8 +181,8 @@ export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps)
                     }}
                     className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#111C2D] text-[#22D3EE]'
-                        : 'text-[#94A3B8] hover:bg-[#101B2C] hover:text-[#F8FAFC]'
+                        ? 'bg-[var(--bg-card)] text-[var(--accent-teal)]'
+                        : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     <span>{link.label}</span>
@@ -157,16 +190,19 @@ export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps)
                 );
               })}
             </div>
-            <div className="mt-4 border-t border-slate-800/70 pt-4">
+            <div className="mt-4 border-t border-[var(--border-hairline)] pt-4">
               <button
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
                   onOpenResume();
                 }}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#22D3EE]/50 bg-[#111C2D] px-4 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#22D3EE]"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[var(--accent-teal)]/60 bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)]"
               >
-                <FileDown className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                <FileDown
+                  className="h-4 w-4 text-[var(--accent-teal)]"
+                  aria-hidden="true"
+                />
                 <span>Download Resume</span>
               </button>
             </div>

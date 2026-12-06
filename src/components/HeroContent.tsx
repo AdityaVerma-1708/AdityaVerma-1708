@@ -29,9 +29,9 @@ export function HeroContent({
         initial={getInitial(10)}
         animate={{ opacity: 1, y: 0 }}
         transition={getTransition(0.25)}
-        className="mb-5 flex items-center gap-3 text-xs font-medium tracking-[0.14em] text-[#22D3EE]"
+        className="mb-5 flex items-center gap-3 text-xs font-medium tracking-[0.14em] text-[var(--accent-teal)]"
       >
-        <span className="h-px w-7 bg-[#22D3EE]/70" aria-hidden="true" />
+        <span className="h-px w-7 bg-[var(--accent-teal)]/75" aria-hidden="true" />
         <span className="font-mono uppercase">{PROFILE_INFO.heroLabel}</span>
       </motion.div>
 
@@ -40,7 +40,7 @@ export function HeroContent({
         initial={getInitial(16)}
         animate={{ opacity: 1, y: 0 }}
         transition={getTransition(0.45)}
-        className="font-display max-w-xl text-[clamp(2.2rem,3.9vw,3.6rem)] font-semibold leading-[1.09] tracking-tight text-[#F8FAFC]"
+        className="font-display max-w-xl text-[clamp(2.2rem,3.9vw,3.6rem)] font-semibold leading-[1.09] tracking-tight text-[var(--ink-primary)]"
       >
         {PROFILE_INFO.heroHeading}
       </motion.h1>
@@ -52,13 +52,13 @@ export function HeroContent({
         transition={getTransition(0.65)}
         className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1"
       >
-        <span className="font-display text-lg font-semibold text-[#F8FAFC]">
+        <span className="font-display text-lg font-semibold text-[var(--ink-primary)]">
           {PROFILE_INFO.name}
         </span>
-        <span className="text-slate-600" aria-hidden="true">
+        <span className="text-[var(--ink-muted)]" aria-hidden="true">
           /
         </span>
-        <span className="text-sm font-medium text-[#94A3B8]">
+        <span className="text-sm font-medium text-[var(--ink-secondary)]">
           {PROFILE_INFO.identity}
         </span>
       </motion.div>
@@ -68,7 +68,7 @@ export function HeroContent({
         initial={getInitial(12)}
         animate={{ opacity: 1, y: 0 }}
         transition={getTransition(0.8)}
-        className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#94A3B8] sm:text-base"
+        className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base"
       >
         {PROFILE_INFO.heroDescription}
       </motion.p>
@@ -79,13 +79,13 @@ export function HeroContent({
         animate={{ opacity: 1, y: 0 }}
         transition={getTransition(0.95)}
         aria-label="Core technical areas"
-        className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-y border-slate-800/80 py-3 font-mono text-xs text-slate-300"
+        className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-y border-[var(--border-hairline)] py-3 font-mono text-xs text-[var(--ink-body)]"
       >
         {PROFILE_INFO.heroTags.map((tag, index) => (
           <span key={tag} className="inline-flex items-center gap-2.5 whitespace-nowrap">
             <span>{tag}</span>
             {index < PROFILE_INFO.heroTags.length - 1 && (
-              <span className="text-slate-600" aria-hidden="true">
+              <span className="text-[var(--ink-muted)]" aria-hidden="true">
                 ·
               </span>
             )}
@@ -103,7 +103,7 @@ export function HeroContent({
         <button
           type="button"
           onClick={() => onNavigate('projects')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#22D3EE] px-6 py-2.5 text-sm font-semibold text-[#080D18] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#67E8F9]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-teal)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-teal-ink)] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[var(--accent-teal-hover)]"
         >
           <span>Explore My Work</span>
           <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -112,9 +112,9 @@ export function HeroContent({
         <button
           type="button"
           onClick={onOpenResume}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-700/80 bg-[#101B2C] px-5 py-2.5 text-sm font-medium text-[#F8FAFC] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-slate-500 hover:bg-[#15243A]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-5 py-2.5 text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-card-muted)]"
         >
-          <FileDown className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
+          <FileDown className="h-4 w-4 text-[var(--accent-blue)]" aria-hidden="true" />
           <span>Download Resume</span>
         </button>
       </motion.div>
@@ -124,7 +124,7 @@ export function HeroContent({
         initial={getInitial(8)}
         animate={{ opacity: 1, y: 0 }}
         transition={getTransition(1.25)}
-        className="mt-8 text-xs text-slate-500"
+        className="mt-8 text-xs text-[var(--ink-muted)]"
       >
         {PROFILE_INFO.tagline}
       </motion.p>

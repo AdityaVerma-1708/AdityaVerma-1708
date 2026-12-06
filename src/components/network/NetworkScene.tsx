@@ -22,6 +22,7 @@ interface NetworkSceneProps {
   selectedLayerId: NetworkLayerId | null;
   hoveredLayerId: NetworkLayerId | null;
   resetSignal: number;
+  theme: 'dark' | 'light';
   isCompact: boolean;
   reducedMotion: boolean;
   onHoverLayer: (id: NetworkLayerId | null) => void;
@@ -32,6 +33,7 @@ export function NetworkScene({
   selectedLayerId,
   hoveredLayerId,
   resetSignal,
+  theme,
   isCompact,
   reducedMotion,
   onHoverLayer,
@@ -222,17 +224,43 @@ export function NetworkScene({
     }
   });
 
+  const sceneBg = theme === 'light' ? '#EEF1F5' : '#0B0E11';
+
   return (
     <>
-      <color attach="background" args={['#080D18']} />
-      <fogExp2 attach="fog" args={['#080D18', 0.032]} />
+      <color attach="background" args={[sceneBg]} />
+      <fogExp2 attach="fog" args={[sceneBg, theme === 'light' ? 0.022 : 0.032]} />
 
-      {/* 3-Point Studio Lighting Rig (warm key, cool hemisphere fill, cyan & violet rim) */}
-      <hemisphereLight args={['#93C5FD', '#090E1A', 0.75]} />
-      <directionalLight position={[7, 10, 8]} intensity={1.35} color="#FFF7ED" />
-      <directionalLight position={[-8, 3, -6]} intensity={0.65} color="#22D3EE" />
-      <pointLight position={[0, 4.5, 2]} intensity={0.9} distance={14} color="#A78BFA" />
-      <pointLight position={[0, -2.5, 3]} intensity={0.5} distance={12} color="#60A5FA" />
+      {/* 3-Point Studio Lighting Rig tuned for both Dark Carbon and Light Architectural Paper */}
+      <hemisphereLight
+        args={[
+          theme === 'light' ? '#FFFFFF' : '#93C5FD',
+          theme === 'light' ? '#CBD5E1' : '#090D12',
+          theme === 'light' ? 1.15 : 0.75,
+        ]}
+      />
+      <directionalLight
+        position={[7, 10, 8]}
+        intensity={theme === 'light' ? 1.5 : 1.35}
+        color="#FFF9F0"
+      />
+      <directionalLight
+        position={[-8, 3, -6]}
+        intensity={theme === 'light' ? 0.55 : 0.65}
+        color="#14B8A6"
+      />
+      <pointLight
+        position={[0, 4.5, 2]}
+        intensity={theme === 'light' ? 0.45 : 0.85}
+        distance={14}
+        color="#F59E0B"
+      />
+      <pointLight
+        position={[0, -2.5, 3]}
+        intensity={theme === 'light' ? 0.35 : 0.5}
+        distance={12}
+        color="#3B82F6"
+      />
 
       <OrbitControls
         ref={controlsRef}
@@ -259,6 +287,7 @@ export function NetworkScene({
           layerReveals={introStages.layers}
           hubReveal={introStages.hub}
           connectionsReveal={introStages.connections}
+          theme={theme}
           reducedMotion={reducedMotion}
           layerOffsetsRef={layerOffsetsRef}
           onHoverLayer={onHoverLayer}
@@ -270,6 +299,7 @@ export function NetworkScene({
           hoveredLayerId={hoveredLayerId}
           connectionsReveal={introStages.connections}
           gridReveal={introStages.grid}
+          theme={theme}
           layerOffsetsRef={layerOffsetsRef}
         />
 

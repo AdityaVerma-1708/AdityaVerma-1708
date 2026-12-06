@@ -4,6 +4,7 @@ import type { NetworkLayerId } from '../../types/portfolio';
 interface NetworkFallbackProps {
   selectedLayerId: NetworkLayerId | null;
   hoveredLayerId: NetworkLayerId | null;
+  theme: 'dark' | 'light';
   onHoverLayer: (id: NetworkLayerId | null) => void;
   onSelectLayer: (id: NetworkLayerId) => void;
   reason?: string;
@@ -12,12 +13,15 @@ interface NetworkFallbackProps {
 export function NetworkFallback({
   selectedLayerId,
   hoveredLayerId,
+  theme,
   onHoverLayer,
   onSelectLayer,
   reason,
 }: NetworkFallbackProps) {
+  const isLight = theme === 'light';
+
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center bg-[#080D18] bg-network-grid p-6">
+    <div className="relative flex h-full w-full flex-col items-center justify-center bg-[var(--bg-surface)] bg-network-grid p-6">
       <div className="relative w-full max-w-[440px]">
         <svg
           viewBox="0 0 440 420"
@@ -26,9 +30,31 @@ export function NetworkFallback({
           aria-label="Conceptual four-layer engineering network architecture"
         >
           {/* Vertical backbone links */}
-          <line x1="220" y1="78" x2="220" y2="342" stroke="#334155" strokeWidth="1.2" strokeDasharray="4 4" />
-          <line x1="128" y1="95" x2="128" y2="328" stroke="#1E293B" strokeWidth="1" />
-          <line x1="312" y1="95" x2="312" y2="328" stroke="#1E293B" strokeWidth="1" />
+          <line
+            x1="220"
+            y1="78"
+            x2="220"
+            y2="342"
+            stroke={isLight ? '#94A3B8' : '#334155'}
+            strokeWidth="1.2"
+            strokeDasharray="4 4"
+          />
+          <line
+            x1="128"
+            y1="95"
+            x2="128"
+            y2="328"
+            stroke={isLight ? '#CBD5E1' : '#1E293B'}
+            strokeWidth="1"
+          />
+          <line
+            x1="312"
+            y1="95"
+            x2="312"
+            y2="328"
+            stroke={isLight ? '#CBD5E1' : '#1E293B'}
+            strokeWidth="1"
+          />
 
           {NETWORK_LAYERS.map((layer, idx) => {
             const y = 78 + idx * 84;
@@ -49,22 +75,41 @@ export function NetworkFallback({
               >
                 <polygon
                   points="220,-34 380,0 220,34 60,0"
-                  fill="#101B2C"
-                  fillOpacity={isActive ? 0.96 : 0.78}
+                  fill={isLight ? '#FFFFFF' : '#151B23'}
+                  fillOpacity={isActive ? 0.96 : 0.85}
                   stroke={layer.color}
-                  strokeWidth={isActive ? 1.8 : 1}
-                  strokeOpacity={isActive ? 1 : 0.6}
+                  strokeWidth={isActive ? 1.8 : 1.1}
+                  strokeOpacity={isActive ? 1 : 0.65}
                 />
-                {/* Internal connections */}
-                <line x1="128" y1="0" x2="312" y2="0" stroke={layer.color} strokeOpacity={0.35} strokeWidth="1" />
+                <line
+                  x1="128"
+                  y1="0"
+                  x2="312"
+                  y2="0"
+                  stroke={layer.color}
+                  strokeOpacity={0.35}
+                  strokeWidth="1"
+                />
                 <circle cx="220" cy="0" r={isActive ? 6.5 : 5} fill={layer.color} />
-                <circle cx="128" cy="0" r="3.5" fill={layer.glowColor} fillOpacity="0.85" />
-                <circle cx="312" cy="0" r="3.5" fill={layer.glowColor} fillOpacity="0.85" />
+                <circle
+                  cx="128"
+                  cy="0"
+                  r="3.5"
+                  fill={isLight ? layer.color : layer.glowColor}
+                  fillOpacity="0.85"
+                />
+                <circle
+                  cx="312"
+                  cy="0"
+                  r="3.5"
+                  fill={isLight ? layer.color : layer.glowColor}
+                  fillOpacity="0.85"
+                />
                 <text
                   x="220"
                   y="-11"
                   textAnchor="middle"
-                  fill="#F8FAFC"
+                  fill={isLight ? '#0F172A' : '#F3F6FA'}
                   fontSize="11"
                   fontWeight="600"
                   fontFamily="Outfit, sans-serif"
@@ -76,7 +121,7 @@ export function NetworkFallback({
           })}
         </svg>
         {reason && (
-          <p className="mt-2 text-center text-xs text-[#94A3B8]">
+          <p className="mt-2 text-center text-xs text-[var(--ink-secondary)]">
             {reason}
           </p>
         )}

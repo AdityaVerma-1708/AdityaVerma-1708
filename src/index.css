@@ -1,34 +1,78 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Outfit", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
 
-  --color-canvas: #080D18;
-  --color-surface: #101B2C;
-  --color-card: #111C2D;
-  --color-accent-cyan: #22D3EE;
-  --color-accent-blue: #60A5FA;
-  --color-accent-violet: #A78BFA;
-  --color-ink-primary: #F8FAFC;
-  --color-ink-secondary: #94A3B8;
+:root {
+  --bg-canvas: #F6F7F9;
+  --bg-surface: #ECEFF4;
+  --bg-surface-soft: rgba(236, 239, 244, 0.72);
+  --bg-card: #FFFFFF;
+  --bg-card-muted: #F1F4F8;
+  --bg-overlay: rgba(255, 255, 255, 0.96);
+  --bg-scrim: rgba(15, 23, 42, 0.58);
+  --border-hairline: #D8DFE8;
+  --border-subtle: #E5EAF0;
+  --border-strong: #B6C2D2;
+  --ink-primary: #0F172A;
+  --ink-body: #334155;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --accent-teal: #0D9488;
+  --accent-teal-hover: #0F766E;
+  --accent-teal-ink: #FFFFFF;
+  --accent-blue: #2563EB;
+  --accent-amber: #D97706;
+  --accent-slate: #475569;
+  --grid-line: rgba(15, 23, 42, 0.055);
+  --grid-line-accent: rgba(13, 148, 136, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #0B0E11;
+  --bg-surface: #11161C;
+  --bg-surface-soft: rgba(17, 22, 28, 0.62);
+  --bg-card: #151B23;
+  --bg-card-muted: #10151C;
+  --bg-overlay: rgba(14, 19, 26, 0.96);
+  --bg-scrim: rgba(5, 7, 10, 0.84);
+  --border-hairline: #232C38;
+  --border-subtle: #1B222C;
+  --border-strong: #374354;
+  --ink-primary: #F3F6FA;
+  --ink-body: #CBD5E1;
+  --ink-secondary: #94A0B2;
+  --ink-muted: #6E7B8F;
+  --accent-teal: #14B8A6;
+  --accent-teal-hover: #2DD4BF;
+  --accent-teal-ink: #071213;
+  --accent-blue: #3B82F6;
+  --accent-amber: #F59E0B;
+  --accent-slate: #7D8DA3;
+  --grid-line: rgba(148, 160, 178, 0.06);
+  --grid-line-accent: rgba(20, 184, 166, 0.07);
+  color-scheme: dark;
 }
 
 @layer base {
   html {
-    background-color: #080D18;
-    color: #F8FAFC;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color-scheme: dark;
   }
 
   body {
-    background-color: #080D18;
-    color: #F8FAFC;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     overflow-x: hidden;
     letter-spacing: 0.01em;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   h1, h2, h3, h4 {
@@ -37,7 +81,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #22D3EE;
+    outline: 2px solid var(--accent-teal);
     outline-offset: 2px;
   }
 
@@ -56,15 +100,15 @@
 
 .bg-network-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .bg-network-grid-dense {
   background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line-accent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-accent) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 

@@ -12,7 +12,7 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
 
   if (project.image && !imgFailed) {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-800/80 bg-[#080D18]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[#0B0E11]">
         <img
           src={project.image}
           alt={project.imageAlt}
@@ -22,22 +22,21 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111C2D] via-[#111C2D]/15 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
           aria-hidden="true"
         />
       </div>
     );
   }
 
-  // Bespoke inline architectural schematic visual for placeholder / fallback slots
   return (
-    <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-slate-800/80 bg-[#09101E] bg-network-grid-dense p-6">
+    <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-card-muted)] bg-network-grid-dense p-6">
       <svg
         viewBox="0 0 360 180"
         className="h-full w-full max-w-[320px]"
         aria-hidden="true"
       >
-        <g stroke={project.accentColor} strokeOpacity="0.4" fill="none">
+        <g stroke={project.accentColor} strokeOpacity="0.45" fill="none">
           <rect x="30" y="34" width="90" height="50" rx="6" />
           <rect x="240" y="34" width="90" height="50" rx="6" />
           <rect x="135" y="106" width="90" height="46" rx="6" />
@@ -80,7 +79,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative border-t border-slate-800/70 bg-[#080D18] py-20 sm:py-28"
+      className="relative border-t border-[var(--border-hairline)] bg-transparent py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -91,15 +90,15 @@ export function ProjectsSection() {
               packetHeader="Header H4 · Built Work"
               title="Selected software & AI applications."
               description="Applied software work powered by the Google Gemini API alongside structured project slots ready for upcoming systems and networking repositories."
-              accentColor="#A78BFA"
+              accentColor="var(--accent-amber)"
             />
           </div>
 
-          {/* Interactive Filter Tabs (functional button controls) */}
+          {/* Interactive Filter Tabs */}
           <div
             role="tablist"
             aria-label="Filter projects by domain"
-            className="inline-flex w-fit items-center gap-1 rounded-lg border border-slate-800 bg-[#101B2C] p-1"
+            className="inline-flex w-fit items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1"
           >
             {filterOptions.map((opt) => {
               const selected = filter === opt.id;
@@ -112,8 +111,8 @@ export function ProjectsSection() {
                   onClick={() => setFilter(opt.id)}
                   className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                     selected
-                      ? 'bg-[#1A2B45] text-[#F8FAFC]'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   {opt.label}
@@ -123,7 +122,7 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Modern Editorial Project Grid */}
+        {/* Editorial Project Grid */}
         <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2">
           {visibleProjects.map((project, index) => (
             <motion.article
@@ -133,31 +132,29 @@ export function ProjectsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: index * 0.06 }}
-              className="group flex flex-col overflow-hidden rounded-xl border border-slate-800/90 bg-[#111C2D] transition-colors duration-200 hover:border-slate-700"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-xs transition-colors duration-200 hover:border-[var(--border-strong)]"
             >
               <ProjectVisual project={project} />
 
               <div className="flex flex-1 flex-col p-6">
-                {/* Quiet 1-line unboxed kicker */}
-                <div className="flex items-center justify-between gap-3 text-xs text-[#94A3B8]">
-                  <span style={{ color: project.accentColor }} className="font-medium">
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span style={{ color: project.accentColor }} className="font-semibold">
                     {project.categoryLabel}
                   </span>
-                  <span className="font-mono text-[11px] text-slate-500">
+                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">
                     {project.statusNote}
                   </span>
                 </div>
 
-                <h3 className="font-display mt-2 text-xl font-semibold text-[#F8FAFC]">
+                <h3 className="font-display mt-2 text-xl font-semibold text-[var(--ink-primary)]">
                   {project.title}
                 </h3>
 
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#94A3B8]">
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {project.summary}
                 </p>
 
-                {/* Unboxed tech stack */}
-                <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-slate-800/80 pt-4 font-mono text-xs text-slate-300">
+                <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[var(--border-hairline)] pt-4 font-mono text-xs text-[var(--ink-body)]">
                   {project.technologies.map((tech, tIdx) => (
                     <span
                       key={tech}
@@ -165,7 +162,7 @@ export function ProjectsSection() {
                     >
                       <span>{tech}</span>
                       {tIdx < project.technologies.length - 1 && (
-                        <span className="text-slate-600" aria-hidden="true">
+                        <span className="text-[var(--ink-muted)]" aria-hidden="true">
                           ·
                         </span>
                       )}
@@ -173,18 +170,17 @@ export function ProjectsSection() {
                   ))}
                 </div>
 
-                {/* Working interactive action footer */}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => setActiveProject(project)}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:text-[#22D3EE]"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-teal)]"
                   >
                     <span>View Architecture &amp; Links</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
 
-                  <span className="font-mono text-[11px] text-slate-500">
+                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">
                     {project.isPlaceholder ? 'Editable Slot' : 'Links configurable'}
                   </span>
                 </div>
@@ -203,7 +199,7 @@ export function ProjectsSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={() => setActiveProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#04070F]/85 p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-scrim)] p-4 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -214,14 +210,14 @@ export function ProjectsSection() {
               exit={{ opacity: 0, scale: 0.97, y: 10 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0D1626] shadow-2xl"
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-2xl"
             >
               <div className="relative">
                 <ProjectVisual project={activeProject} />
                 <button
                   type="button"
                   onClick={() => setActiveProject(null)}
-                  className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-[#080D18]/90 text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+                  className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-overlay)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
                   aria-label="Close project details"
                 >
                   <X className="h-4 w-4" />
@@ -229,8 +225,8 @@ export function ProjectsSection() {
               </div>
 
               <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
-                  <span style={{ color: activeProject.accentColor }} className="font-medium">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-secondary)]">
+                  <span style={{ color: activeProject.accentColor }} className="font-semibold">
                     {activeProject.categoryLabel}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -239,25 +235,25 @@ export function ProjectsSection() {
 
                 <h3
                   id="project-modal-title"
-                  className="font-display mt-2 text-2xl font-semibold text-[#F8FAFC]"
+                  className="font-display mt-2 text-2xl font-semibold text-[var(--ink-primary)]"
                 >
                   {activeProject.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--ink-body)]">
                   {activeProject.summary}
                 </p>
 
-                <div className="mt-5 rounded-xl border border-slate-800 bg-[#101B2C] p-4">
-                  <p className="font-mono text-xs text-slate-400">
+                <div className="mt-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] p-4">
+                  <p className="font-mono text-xs text-[var(--ink-muted)]">
                     Design &amp; Engineering Notes
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {activeProject.architectureNote}
                   </p>
                 </div>
 
-                <ul className="mt-5 space-y-2.5 text-sm text-[#94A3B8]">
+                <ul className="mt-5 space-y-2.5 text-sm text-[var(--ink-secondary)]">
                   {activeProject.highlights.map((line, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <span
@@ -270,17 +266,19 @@ export function ProjectsSection() {
                   ))}
                 </ul>
 
-                {/* Honest Link Placeholders (never fabricated URLs) */}
-                <div className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-800 pt-5 sm:grid-cols-2">
-                  <div className="flex items-center gap-3 rounded-lg border border-slate-800 bg-[#111C2D] px-4 py-3 text-xs text-slate-300">
-                    <Code2 className="h-4 w-4 shrink-0 text-[#60A5FA]" aria-hidden="true" />
+                <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-2">
+                  <div className="flex items-center gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-4 py-3 text-xs text-[var(--ink-body)]">
+                    <Code2
+                      className="h-4 w-4 shrink-0 text-[var(--accent-blue)]"
+                      aria-hidden="true"
+                    />
                     <span className="truncate font-mono">{activeProject.githubPlaceholder}</span>
                   </div>
 
                   {activeProject.demoPlaceholder && (
-                    <div className="flex items-center gap-3 rounded-lg border border-slate-800 bg-[#111C2D] px-4 py-3 text-xs text-slate-300">
+                    <div className="flex items-center gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-4 py-3 text-xs text-[var(--ink-body)]">
                       <ExternalLink
-                        className="h-4 w-4 shrink-0 text-[#A78BFA]"
+                        className="h-4 w-4 shrink-0 text-[var(--accent-amber)]"
                         aria-hidden="true"
                       />
                       <span className="truncate font-mono">

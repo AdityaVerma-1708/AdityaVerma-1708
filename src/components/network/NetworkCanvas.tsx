@@ -42,6 +42,7 @@ export interface NetworkCanvasProps {
   selectedLayerId: NetworkLayerId | null;
   hoveredLayerId: NetworkLayerId | null;
   resetSignal: number;
+  theme: 'dark' | 'light';
   onHoverLayer: (id: NetworkLayerId | null) => void;
   onSelectLayer: (id: NetworkLayerId) => void;
 }
@@ -50,6 +51,7 @@ export function NetworkCanvas({
   selectedLayerId,
   hoveredLayerId,
   resetSignal,
+  theme,
   onHoverLayer,
   onSelectLayer,
 }: NetworkCanvasProps) {
@@ -62,6 +64,7 @@ export function NetworkCanvas({
     <NetworkFallback
       selectedLayerId={selectedLayerId}
       hoveredLayerId={hoveredLayerId}
+      theme={theme}
       onHoverLayer={onHoverLayer}
       onSelectLayer={onSelectLayer}
       reason={
@@ -94,7 +97,7 @@ export function NetworkCanvas({
             antialias: !isSoftwareGl,
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.15,
+            toneMappingExposure: theme === 'light' ? 1.05 : 1.15,
             outputColorSpace: THREE.SRGBColorSpace,
           }}
           onCreated={({ gl }) => {
@@ -114,6 +117,7 @@ export function NetworkCanvas({
             selectedLayerId={selectedLayerId}
             hoveredLayerId={hoveredLayerId}
             resetSignal={resetSignal}
+            theme={theme}
             isCompact={isCompact}
             reducedMotion={reducedMotion}
             onHoverLayer={onHoverLayer}

@@ -66,6 +66,7 @@ interface SingleLayerProps {
   reveal: number;
   hubReveal: number;
   connectionsReveal: number;
+  theme: 'dark' | 'light';
   reducedMotion: boolean;
   layerOffsetsRef: React.MutableRefObject<Record<NetworkLayerId, number>>;
   onHoverLayer: (id: NetworkLayerId | null) => void;
@@ -81,6 +82,7 @@ function SingleNetworkLayer({
   reveal,
   hubReveal,
   connectionsReveal,
+  theme,
   reducedMotion,
   layerOffsetsRef,
   onHoverLayer,
@@ -226,15 +228,15 @@ function SingleNetworkLayer({
         <meshBasicMaterial visible={false} />
       </mesh>
 
-      {/* Beveled architectural dark glass/slate layer slab */}
+      {/* Beveled architectural layer slab: anodized carbon in dark, frosted ceramic in light */}
       <mesh geometry={SLAB_GEO}>
         <meshPhysicalMaterial
           ref={slabMatRef}
-          color="#0E192D"
+          color={theme === 'light' ? '#DCE3EC' : '#121821'}
           emissive={layerColor}
           emissiveIntensity={0.03}
-          metalness={0.55}
-          roughness={0.32}
+          metalness={theme === 'light' ? 0.25 : 0.55}
+          roughness={theme === 'light' ? 0.35 : 0.32}
           clearcoat={0.55}
           clearcoatRoughness={0.28}
           transparent
@@ -269,7 +271,7 @@ function SingleNetworkLayer({
       <lineSegments geometry={internalLinksGeo}>
         <lineBasicMaterial
           ref={linkMatRef}
-          color={layer.glowColor}
+          color={theme === 'light' ? layer.color : layer.glowColor}
           transparent
           opacity={0}
           depthWrite={false}
@@ -287,6 +289,7 @@ function SingleNetworkLayer({
           scale={node.scale ?? 1}
           highlightStrength={highlightStrength}
           reveal={node.isHub && layer.id === 'connectivity' ? hubReveal : reveal}
+          theme={theme}
           reducedMotion={reducedMotion}
           phaseOffset={layerIndex * 1.4 + nodeIdx * 0.7}
         />
@@ -301,6 +304,7 @@ interface NetworkLayersProps {
   layerReveals: Record<NetworkLayerId, number>;
   hubReveal: number;
   connectionsReveal: number;
+  theme: 'dark' | 'light';
   reducedMotion: boolean;
   layerOffsetsRef: React.MutableRefObject<Record<NetworkLayerId, number>>;
   onHoverLayer: (id: NetworkLayerId | null) => void;
@@ -313,6 +317,7 @@ export function NetworkLayers({
   layerReveals,
   hubReveal,
   connectionsReveal,
+  theme,
   reducedMotion,
   layerOffsetsRef,
   onHoverLayer,
@@ -331,6 +336,7 @@ export function NetworkLayers({
           reveal={layerReveals[layer.id]}
           hubReveal={hubReveal}
           connectionsReveal={connectionsReveal}
+          theme={theme}
           reducedMotion={reducedMotion}
           layerOffsetsRef={layerOffsetsRef}
           onHoverLayer={onHoverLayer}

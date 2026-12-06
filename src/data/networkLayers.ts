@@ -14,8 +14,8 @@ export const NETWORK_LAYERS: NetworkLayerSpec[] = [
     subtitle: 'Applied AI software & Gemini-powered experiences',
     description:
       'User-facing software applications and intelligent workflows powered by the Google Gemini API, including an AI-powered Cover Letter Generator and applied generative AI tools.',
-    color: '#A78BFA',
-    glowColor: '#C4B5FD',
+    color: '#F59E0B',
+    glowColor: '#FCD34D',
     elevation: 2.05,
     targetSection: 'projects',
     actionLabel: 'Explore Projects',
@@ -56,8 +56,8 @@ export const NETWORK_LAYERS: NetworkLayerSpec[] = [
     subtitle: '5G, 4G LTE transport engineering & AI-RAN exposure',
     description:
       'Telecommunications software engineering at Nokia across 5G and 4G LTE networks, focusing on Layer 2 transport components and emerging AI-RAN capabilities.',
-    color: '#22D3EE',
-    glowColor: '#67E8F9',
+    color: '#14B8A6',
+    glowColor: '#5EEAD4',
     elevation: 0.68,
     targetSection: 'experience',
     actionLabel: 'View Experience',
@@ -102,7 +102,7 @@ export const NETWORK_LAYERS: NetworkLayerSpec[] = [
     subtitle: 'Systems programming, Linux & cloud-native delivery',
     description:
       'Low-level systems implementation and delivery tooling built on C++, Python, Linux, containerization with Docker and Kubernetes, and automated CI/CD workflows via Jenkins.',
-    color: '#60A5FA',
+    color: '#3B82F6',
     glowColor: '#93C5FD',
     elevation: -0.68,
     targetSection: 'skills',
@@ -146,7 +146,7 @@ export const NETWORK_LAYERS: NetworkLayerSpec[] = [
     subtitle: 'Core computer science principles & software rigor',
     description:
       'Grounded in a B.Tech in Information Science and Engineering, anchored by data structures, algorithms, operating systems, DBMS, and object-oriented software design.',
-    color: '#7C90AB',
+    color: '#7D8DA3',
     glowColor: '#CBD5E1',
     elevation: -2.05,
     targetSection: 'about',
@@ -183,23 +183,23 @@ export const NETWORK_LAYERS: NetworkLayerSpec[] = [
 // Vertical conceptual pathways linking adjacent layers into one unified architecture
 export const VERTICAL_LINKS: VerticalLinkSpec[] = [
   // Central vertical spine
-  { fromLayer: 'foundations', fromNodeIndex: 0, toLayer: 'systems', toNodeIndex: 0, color: '#60A5FA' },
-  { fromLayer: 'systems', fromNodeIndex: 0, toLayer: 'connectivity', toNodeIndex: 0, color: '#22D3EE' },
-  { fromLayer: 'connectivity', fromNodeIndex: 0, toLayer: 'application', toNodeIndex: 0, color: '#A78BFA' },
+  { fromLayer: 'foundations', fromNodeIndex: 0, toLayer: 'systems', toNodeIndex: 0, color: '#3B82F6' },
+  { fromLayer: 'systems', fromNodeIndex: 0, toLayer: 'connectivity', toNodeIndex: 0, color: '#14B8A6' },
+  { fromLayer: 'connectivity', fromNodeIndex: 0, toLayer: 'application', toNodeIndex: 0, color: '#F59E0B' },
 
   // Peripheral cross-layer links
-  { fromLayer: 'foundations', fromNodeIndex: 1, toLayer: 'systems', toNodeIndex: 1, color: '#60A5FA' },
-  { fromLayer: 'foundations', fromNodeIndex: 2, toLayer: 'systems', toNodeIndex: 2, color: '#60A5FA' },
-  { fromLayer: 'foundations', fromNodeIndex: 3, toLayer: 'systems', toNodeIndex: 3, color: '#60A5FA' },
-  { fromLayer: 'foundations', fromNodeIndex: 4, toLayer: 'systems', toNodeIndex: 4, color: '#60A5FA' },
+  { fromLayer: 'foundations', fromNodeIndex: 1, toLayer: 'systems', toNodeIndex: 1, color: '#3B82F6' },
+  { fromLayer: 'foundations', fromNodeIndex: 2, toLayer: 'systems', toNodeIndex: 2, color: '#3B82F6' },
+  { fromLayer: 'foundations', fromNodeIndex: 3, toLayer: 'systems', toNodeIndex: 3, color: '#3B82F6' },
+  { fromLayer: 'foundations', fromNodeIndex: 4, toLayer: 'systems', toNodeIndex: 4, color: '#3B82F6' },
 
-  { fromLayer: 'systems', fromNodeIndex: 1, toLayer: 'connectivity', toNodeIndex: 1, color: '#22D3EE' },
-  { fromLayer: 'systems', fromNodeIndex: 2, toLayer: 'connectivity', toNodeIndex: 2, color: '#22D3EE' },
-  { fromLayer: 'systems', fromNodeIndex: 3, toLayer: 'connectivity', toNodeIndex: 3, color: '#22D3EE' },
-  { fromLayer: 'systems', fromNodeIndex: 4, toLayer: 'connectivity', toNodeIndex: 4, color: '#22D3EE' },
+  { fromLayer: 'systems', fromNodeIndex: 1, toLayer: 'connectivity', toNodeIndex: 1, color: '#14B8A6' },
+  { fromLayer: 'systems', fromNodeIndex: 2, toLayer: 'connectivity', toNodeIndex: 2, color: '#14B8A6' },
+  { fromLayer: 'systems', fromNodeIndex: 3, toLayer: 'connectivity', toNodeIndex: 3, color: '#14B8A6' },
+  { fromLayer: 'systems', fromNodeIndex: 4, toLayer: 'connectivity', toNodeIndex: 4, color: '#14B8A6' },
 
-  { fromLayer: 'connectivity', fromNodeIndex: 1, toLayer: 'application', toNodeIndex: 1, color: '#A78BFA' },
-  { fromLayer: 'connectivity', fromNodeIndex: 2, toLayer: 'application', toNodeIndex: 2, color: '#A78BFA' },
-  { fromLayer: 'connectivity', fromNodeIndex: 3, toLayer: 'application', toNodeIndex: 3, color: '#A78BFA' },
-  { fromLayer: 'connectivity', fromNodeIndex: 4, toLayer: 'application', toNodeIndex: 4, color: '#A78BFA' },
+  { fromLayer: 'connectivity', fromNodeIndex: 1, toLayer: 'application', toNodeIndex: 1, color: '#F59E0B' },
+  { fromLayer: 'connectivity', fromNodeIndex: 2, toLayer: 'application', toNodeIndex: 2, color: '#F59E0B' },
+  { fromLayer: 'connectivity', fromNodeIndex: 3, toLayer: 'application', toNodeIndex: 3, color: '#F59E0B' },
+  { fromLayer: 'connectivity', fromNodeIndex: 4, toLayer: 'application', toNodeIndex: 4, color: '#F59E0B' },
 ];

@@ -18,6 +18,7 @@ interface NetworkNodeProps {
   scale?: number;
   highlightStrength: number; // 0 = dimmed, 0.55 = default, 1.0 = active/hovered
   reveal: number; // 0..1 intro animation progress
+  theme: 'dark' | 'light';
   reducedMotion: boolean;
   phaseOffset: number;
 }
@@ -30,6 +31,7 @@ export function NetworkNode({
   scale = 1,
   highlightStrength,
   reveal,
+  theme,
   reducedMotion,
   phaseOffset,
 }: NetworkNodeProps) {
@@ -101,7 +103,7 @@ export function NetworkNode({
       {/* Part 1: Anodized hexagonal metallic pedestal (bottom-flush on layer slab) */}
       <mesh geometry={BASE_HEX_GEO} position={[0, 0.04, 0]}>
         <meshStandardMaterial
-          color="#162236"
+          color={theme === 'light' ? '#334155' : '#18202B'}
           metalness={0.82}
           roughness={0.28}
         />
