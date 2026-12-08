@@ -35,40 +35,32 @@ export function HeroContent({
         <span className="font-mono uppercase">{PROFILE_INFO.heroLabel}</span>
       </motion.div>
 
-      {/* Main Display Heading */}
+      {/* Main Display Heading — Aditya Verma first */}
       <motion.h1
         initial={getInitial(16)}
         animate={{ opacity: 1, y: 0 }}
-        transition={getTransition(0.45)}
-        className="font-display max-w-xl text-[clamp(2.2rem,3.9vw,3.6rem)] font-semibold leading-[1.09] tracking-tight text-[var(--ink-primary)]"
+        transition={getTransition(0.4)}
+        className="font-display text-[clamp(2.85rem,5vw,4.35rem)] font-semibold leading-[1.03] tracking-tight text-[var(--ink-primary)]"
       >
-        {PROFILE_INFO.heroHeading}
+        {PROFILE_INFO.name}
       </motion.h1>
 
-      {/* Identity lockup: Name + Website Concept */}
-      <motion.div
-        initial={getInitial(12)}
+      {/* Three-Pillar Statement directly beneath name */}
+      <motion.p
+        initial={getInitial(14)}
         animate={{ opacity: 1, y: 0 }}
-        transition={getTransition(0.65)}
-        className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1"
+        transition={getTransition(0.58)}
+        className="font-display mt-4 max-w-lg text-lg font-medium leading-[1.35] text-[var(--ink-body)] sm:text-[1.3rem]"
       >
-        <span className="font-display text-lg font-semibold text-[var(--ink-primary)]">
-          {PROFILE_INFO.name}
-        </span>
-        <span className="text-[var(--ink-muted)]" aria-hidden="true">
-          /
-        </span>
-        <span className="text-sm font-medium text-[var(--ink-secondary)]">
-          {PROFILE_INFO.identity}
-        </span>
-      </motion.div>
+        {PROFILE_INFO.heroHeading}
+      </motion.p>
 
       {/* Professional Description */}
       <motion.p
         initial={getInitial(12)}
         animate={{ opacity: 1, y: 0 }}
-        transition={getTransition(0.8)}
-        className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base"
+        transition={getTransition(0.75)}
+        className="mt-3.5 max-w-lg text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base"
       >
         {PROFILE_INFO.heroDescription}
       </motion.p>

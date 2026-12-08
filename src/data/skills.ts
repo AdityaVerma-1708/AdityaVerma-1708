@@ -5,7 +5,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'programming',
     title: 'Programming',
     linkedLayer: 'systems',
-    accentColor: '#3B82F6',
+    accentColor: '#60A5FA',
     context: 'Core languages used across systems software, automation, and AI application development.',
     items: [
       { name: 'C++', detail: 'Systems & telecommunications software implementation' },
@@ -16,7 +16,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'computer-science',
     title: 'Computer Science',
     linkedLayer: 'foundations',
-    accentColor: '#64748B',
+    accentColor: '#7CA398',
     context: 'Academic and practical foundations from a B.Tech in Information Science and Engineering.',
     items: [
       { name: 'Data Structures & Algorithms', detail: 'Problem decomposition & algorithmic efficiency' },
@@ -29,7 +29,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'telecommunications',
     title: 'Telecommunications',
     linkedLayer: 'connectivity',
-    accentColor: '#14B8A6',
+    accentColor: '#2DD4BF',
     context: 'Industry experience building wireless network transport software at Nokia.',
     items: [
       { name: '5G', detail: 'Next-generation cellular network software development' },
@@ -42,7 +42,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'systems-infra',
     title: 'Systems & Infrastructure',
     linkedLayer: 'systems',
-    accentColor: '#3B82F6',
+    accentColor: '#60A5FA',
     context: 'Runtime environments, containerization, and continuous integration workflows.',
     items: [
       { name: 'Linux', detail: 'Primary systems development & runtime environment' },
@@ -56,7 +56,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'artificial-intelligence',
     title: 'Artificial Intelligence',
     linkedLayer: 'application',
-    accentColor: '#F59E0B',
+    accentColor: '#F59E56',
     context: 'Applied generative AI exploration and user-facing software integration.',
     items: [
       { name: 'AI Integration', detail: 'Embedding LLM capabilities into software workflows' },

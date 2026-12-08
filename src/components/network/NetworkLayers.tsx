@@ -228,15 +228,15 @@ function SingleNetworkLayer({
         <meshBasicMaterial visible={false} />
       </mesh>
 
-      {/* Beveled architectural layer slab: anodized carbon in dark, frosted ceramic in light */}
+      {/* Beveled architectural layer slab: anodized eucalyptus slate in dark, frosted sage ceramic in light */}
       <mesh geometry={SLAB_GEO}>
         <meshPhysicalMaterial
           ref={slabMatRef}
-          color={theme === 'light' ? '#DCE3EC' : '#121821'}
+          color={theme === 'light' ? '#D6E2DC' : '#36423F'}
           emissive={layerColor}
           emissiveIntensity={0.03}
-          metalness={theme === 'light' ? 0.25 : 0.55}
-          roughness={theme === 'light' ? 0.35 : 0.32}
+          metalness={theme === 'light' ? 0.22 : 0.48}
+          roughness={theme === 'light' ? 0.34 : 0.32}
           clearcoat={0.55}
           clearcoatRoughness={0.28}
           transparent

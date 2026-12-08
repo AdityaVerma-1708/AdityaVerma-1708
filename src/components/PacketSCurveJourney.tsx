@@ -95,11 +95,11 @@ interface CurveGate {
 }
 
 const CURVE_GATES: CurveGate[] = [
-  { id: 'gate-app', t: 0.14, label: 'TX · App', color: '#64748B', span: 135 },
-  { id: 'gate-l2', t: 0.34, label: 'TX · Layer 2', color: '#14B8A6', span: 145 },
-  { id: 'gate-gnb', t: 0.5, label: 'gNB / RAN Relay', color: '#F59E0B', span: 155 },
-  { id: 'gate-core', t: 0.69, label: 'Core / Systems', color: '#3B82F6', span: 145 },
-  { id: 'gate-dl', t: 0.86, label: 'DL · Delivery', color: '#0D9488', span: 135 },
+  { id: 'gate-app', t: 0.14, label: 'TX · App', color: '#7CA398', span: 135 },
+  { id: 'gate-l2', t: 0.34, label: 'TX · Layer 2', color: '#2DD4BF', span: 145 },
+  { id: 'gate-gnb', t: 0.5, label: 'gNB / RAN Relay', color: '#F59E56', span: 155 },
+  { id: 'gate-core', t: 0.69, label: 'Core / Systems', color: '#60A5FA', span: 145 },
+  { id: 'gate-dl', t: 0.86, label: 'DL · Delivery', color: '#14B8A6', span: 135 },
 ];
 
 interface PacketBlock {
@@ -117,62 +117,62 @@ function getPacketStateForProgress(progress: number): {
   if (progress < 0.16) {
     return {
       phase: 'TX · Payload Init',
-      accentColor: '#64748B',
+      accentColor: '#7CA398',
       blocks: [
-        { id: 'h-edu', code: 'APP', color: '#64748B' },
-        { id: 'payload', code: 'DATA', color: '#1E293B', isPayload: true },
+        { id: 'h-edu', code: 'APP', color: '#7CA398' },
+        { id: 'payload', code: 'DATA', color: '#222B29', isPayload: true },
       ],
     };
   }
   if (progress < 0.35) {
     return {
       phase: 'TX · L2 Encapsulate',
-      accentColor: '#14B8A6',
+      accentColor: '#2DD4BF',
       blocks: [
-        { id: 'h-l2', code: 'L2', color: '#14B8A6' },
-        { id: 'h-edu', code: 'APP', color: '#64748B' },
-        { id: 'payload', code: 'DATA', color: '#1E293B', isPayload: true },
+        { id: 'h-l2', code: 'L2', color: '#2DD4BF' },
+        { id: 'h-edu', code: 'APP', color: '#7CA398' },
+        { id: 'payload', code: 'DATA', color: '#222B29', isPayload: true },
       ],
     };
   }
   if (progress < 0.56) {
     return {
       phase: 'RAN · gNB Transport',
-      accentColor: '#F59E0B',
+      accentColor: '#F59E56',
       blocks: [
-        { id: 'h-gtp', code: 'GTP-U', color: '#F59E0B' },
-        { id: 'h-l2', code: 'L2', color: '#14B8A6' },
-        { id: 'h-edu', code: 'APP', color: '#64748B' },
-        { id: 'payload', code: 'DATA', color: '#1E293B', isPayload: true },
+        { id: 'h-gtp', code: 'GTP-U', color: '#F59E56' },
+        { id: 'h-l2', code: 'L2', color: '#2DD4BF' },
+        { id: 'h-edu', code: 'APP', color: '#7CA398' },
+        { id: 'payload', code: 'DATA', color: '#222B29', isPayload: true },
       ],
     };
   }
   if (progress < 0.78) {
     return {
       phase: 'Core · Transport Hop',
-      accentColor: '#3B82F6',
+      accentColor: '#60A5FA',
       blocks: [
-        { id: 'h-ip', code: 'IP/N3', color: '#3B82F6' },
-        { id: 'h-l2', code: 'L2', color: '#14B8A6' },
-        { id: 'h-edu', code: 'APP', color: '#F59E0B' },
-        { id: 'payload', code: 'DATA', color: '#1E293B', isPayload: true },
+        { id: 'h-ip', code: 'IP/N3', color: '#60A5FA' },
+        { id: 'h-l2', code: 'L2', color: '#2DD4BF' },
+        { id: 'h-edu', code: 'APP', color: '#F59E56' },
+        { id: 'payload', code: 'DATA', color: '#222B29', isPayload: true },
       ],
     };
   }
   if (progress < 0.93) {
     return {
       phase: 'DL · RX Decapsulate',
-      accentColor: '#0D9488',
+      accentColor: '#14B8A6',
       blocks: [
-        { id: 'h-l2', code: 'DL-L2', color: '#0D9488' },
-        { id: 'payload', code: 'DATA', color: '#1E293B', isPayload: true },
+        { id: 'h-l2', code: 'DL-L2', color: '#14B8A6' },
+        { id: 'payload', code: 'DATA', color: '#222B29', isPayload: true },
       ],
     };
   }
   return {
     phase: 'RX · Delivered to You',
-    accentColor: '#F59E0B',
-    blocks: [{ id: 'app-ready', code: 'CONNECT', color: '#F59E0B' }],
+    accentColor: '#F59E56',
+    blocks: [{ id: 'app-ready', code: 'CONNECT', color: '#F59E56' }],
   };
 }
 
@@ -294,16 +294,16 @@ export function PacketSCurveJourney({
                 x2="0%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor={isLight ? '#0D9488' : '#14B8A6'} />
-                <stop offset="50%" stopColor={isLight ? '#D97706' : '#F59E0B'} />
-                <stop offset="100%" stopColor={isLight ? '#2563EB' : '#3B82F6'} />
+                <stop offset="0%" stopColor={isLight ? '#0F766E' : '#5EEAD4'} />
+                <stop offset="50%" stopColor={isLight ? '#C96A2B' : '#FDBA74'} />
+                <stop offset="100%" stopColor={isLight ? '#2563EB' : '#93C5FD'} />
               </linearGradient>
             </defs>
 
             <path
               d={S_CURVE_SVG_PATH}
               fill="none"
-              stroke={isLight ? '#CBD5E1' : '#232C38'}
+              stroke={isLight ? '#C5D5CE' : '#4A5955'}
               strokeWidth="2.2"
               vectorEffect="non-scaling-stroke"
               strokeDasharray="6 6"
@@ -330,7 +330,7 @@ export function PacketSCurveJourney({
                     y1={gy}
                     x2={Math.min(960, gx + gate.span)}
                     y2={gy}
-                    stroke={reached ? gate.color : isLight ? '#CBD5E1' : '#334155'}
+                    stroke={reached ? gate.color : isLight ? '#C5D5CE' : '#4A5955'}
                     strokeWidth={reached ? '1.6' : '1.1'}
                     strokeOpacity={reached ? '0.72' : '0.45'}
                     vectorEffect="non-scaling-stroke"
@@ -339,7 +339,7 @@ export function PacketSCurveJourney({
                     cx={gx}
                     cy={gy}
                     r={idx === 2 ? '5' : '3.5'}
-                    fill={reached ? gate.color : isLight ? '#FFFFFF' : '#0F172A'}
+                    fill={reached ? gate.color : isLight ? '#FFFFFF' : '#2B3432'}
                     stroke={gate.color}
                     strokeWidth="1.4"
                     vectorEffect="non-scaling-stroke"
@@ -408,7 +408,7 @@ export function PacketSCurveJourney({
                       className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold whitespace-nowrap"
                       style={{
                         backgroundColor: block.color,
-                        color: block.isPayload ? '#F8FAFC' : '#090D12',
+                        color: block.isPayload ? '#F2F7F5' : '#1B2523',
                       }}
                     >
                       <span>{block.code}</span>

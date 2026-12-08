@@ -8,6 +8,7 @@ import {
   SCHOOLING_TIMELINE,
 } from '../data/about';
 import { SectionHeading } from './ui/SectionHeading';
+import { PortraitGalleryCard } from './PortraitGalleryCard';
 
 export function AboutSection() {
   return (
@@ -28,14 +29,26 @@ export function AboutSection() {
           />
         </div>
 
-        {/* Narrative + Education & Schooling 2-Column Editorial Split */}
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Portrait Showcase + Narrative Intro Editorial Split */}
+        <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Interactive Single Portrait / Animated Multi-Photo Stack */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45 }}
-            className="space-y-5 text-[15px] leading-[1.75] text-[var(--ink-secondary)] lg:col-span-6"
+            className="lg:col-span-4"
+          >
+            <PortraitGalleryCard />
+          </motion.div>
+
+          {/* Right: Story Narrative + Three Balanced Pillars */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.06 }}
+            className="space-y-5 text-[15px] leading-[1.75] text-[var(--ink-secondary)] lg:col-span-8"
           >
             <p className="text-base font-medium text-[var(--ink-primary)]">
               My engineering perspective sits across three connected disciplines:
@@ -79,16 +92,17 @@ export function AboutSection() {
               ))}
             </div>
           </motion.div>
+        </div>
 
-          {/* Right Column: Highest Education + Schooling Progression */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="flex flex-col gap-6 lg:col-span-6"
-          >
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-xs sm:p-7">
+        {/* Highest Education + Schooling Progression */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="mt-12"
+        >
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-xs sm:p-7">
               <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
                 <div>
                   <span className="font-mono text-xs text-[var(--accent-blue)]">
@@ -104,69 +118,68 @@ export function AboutSection() {
                 />
               </div>
 
-              <div className="mt-5 space-y-5">
-                {SCHOOLING_TIMELINE.map((edu, idx) => (
-                  <div
-                    key={edu.id}
-                    className={
-                      idx > 0
-                        ? 'border-t border-[var(--border-subtle)] pt-5'
-                        : undefined
-                    }
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span
-                        className={
-                          idx === 0
-                            ? 'font-medium text-[var(--accent-teal)]'
-                            : 'font-medium text-[var(--ink-secondary)]'
-                        }
-                      >
-                        {edu.level}
-                      </span>
-                      <span className="font-mono text-[var(--ink-muted)] tabular-nums">
-                        {edu.period}
-                      </span>
-                    </div>
-                    <h4 className="font-display mt-1 text-base font-semibold text-[var(--ink-primary)]">
-                      {edu.title}
-                    </h4>
-                    <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                      {edu.institution}
-                    </p>
-                    <p
-                      className={`mt-1.5 text-xs leading-relaxed ${
-                        edu.isPlaceholder
-                          ? 'italic text-[var(--ink-muted)]'
-                          : 'text-[var(--ink-secondary)]'
-                      }`}
+            <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {SCHOOLING_TIMELINE.map((edu, idx) => (
+                <div
+                  key={edu.id}
+                  className={
+                    idx > 0
+                      ? 'border-t border-[var(--border-subtle)] pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0'
+                      : undefined
+                  }
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span
+                      className={
+                        idx === 0
+                          ? 'font-medium text-[var(--accent-teal)]'
+                          : 'font-medium text-[var(--ink-secondary)]'
+                      }
                     >
-                      {edu.note}
-                    </p>
+                      {edu.level}
+                    </span>
+                    <span className="font-mono text-[var(--ink-muted)] tabular-nums">
+                      {edu.period}
+                    </span>
                   </div>
+                  <h4 className="font-display mt-1.5 text-base font-semibold text-[var(--ink-primary)]">
+                    {edu.title}
+                  </h4>
+                  <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                    {edu.institution}
+                  </p>
+                  <p
+                    className={`mt-1.5 text-xs leading-relaxed ${
+                      edu.isPlaceholder
+                        ? 'italic text-[var(--ink-muted)]'
+                        : 'text-[var(--ink-secondary)]'
+                    }`}
+                  >
+                    {edu.note}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 border-t border-[var(--border-hairline)] pt-4">
+              <p className="text-xs font-medium text-[var(--ink-muted)]">
+                Core CS Coursework
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-xs text-[var(--ink-body)]">
+                {PROFILE_INFO.education.coursework.map((course, idx) => (
+                  <span key={course} className="inline-flex items-center gap-2">
+                    <span>{course}</span>
+                    {idx < PROFILE_INFO.education.coursework.length - 1 && (
+                      <span className="text-[var(--ink-muted)]" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                  </span>
                 ))}
               </div>
-
-              <div className="mt-5 border-t border-[var(--border-hairline)] pt-4">
-                <p className="text-xs font-medium text-[var(--ink-muted)]">
-                  Core CS Coursework
-                </p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-xs text-[var(--ink-body)]">
-                  {PROFILE_INFO.education.coursework.map((course, idx) => (
-                    <span key={course} className="inline-flex items-center gap-2">
-                      <span>{course}</span>
-                      {idx < PROFILE_INFO.education.coursework.length - 1 && (
-                        <span className="text-[var(--ink-muted)]" aria-hidden="true">
-                          ·
-                        </span>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
 
         {/* Beyond Engineering: Personal Interests & Life Layers */}
         <div className="mt-16 border-t border-[var(--border-hairline)] pt-14">

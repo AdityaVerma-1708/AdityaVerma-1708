@@ -14,7 +14,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Google Gemini API', 'Python / Web Stack', 'AI Integration', 'Prompt Engineering'],
     image: '/src/assets/images/project_cover_letter_ai_1796563001968.jpg',
     imageAlt: 'Architectural visualization of luminous violet optical planes representing structured AI document generation',
-    accentColor: '#D97706',
+    accentColor: '#E8924C',
     featured: true,
     githubPlaceholder: 'GitHub Repository — [Add Repository URL]',
     demoPlaceholder: 'Live Demo — [Add Deployment URL]',
@@ -37,7 +37,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Google Gemini API', 'Python', 'API Integration', 'Software Design'],
     image: '/src/assets/images/project_gemini_apps_1796563001931.jpg',
     imageAlt: 'Isometric dark titanium modules and luminous crystal channels representing Gemini API software workflows',
-    accentColor: '#2563EB',
+    accentColor: '#5B9BF6',
     githubPlaceholder: 'GitHub Collection — [Add Repository URL]',
     demoPlaceholder: 'Live Preview — [Add Demo URL if available]',
     highlights: [
@@ -59,7 +59,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['C++', 'Linux', 'Docker', 'Networking Concepts'],
     image: '/src/assets/images/project_network_systems_1796563003335.jpg',
     imageAlt: 'Isometric slate hexagonal routing nodes and cyan optical rings representing a systems networking project',
-    accentColor: '#0D9488',
+    accentColor: '#20BFA9',
     isPlaceholder: true,
     githubPlaceholder: 'GitHub Repository — [Add Repository URL]',
     highlights: [
@@ -80,7 +80,7 @@ export const PROJECTS: ProjectItem[] = [
       'Update this entry directly inside the project data module with project title, summary, stack, and verified GitHub or live demo links.',
     technologies: ['Python', 'Kubernetes', 'CI/CD', 'Software Engineering'],
     imageAlt: 'Architectural diagram schematic for an additional software engineering project',
-    accentColor: '#64748B',
+    accentColor: '#7CA398',
     isPlaceholder: true,
     githubPlaceholder: 'GitHub Repository — [Add Repository URL]',
     highlights: [

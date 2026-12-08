@@ -12,7 +12,7 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
 
   if (project.image && !imgFailed) {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[#0B0E11]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-card-muted)]">
         <img
           src={project.image}
           alt={project.imageAlt}

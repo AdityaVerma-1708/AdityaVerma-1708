@@ -42,6 +42,17 @@ export interface PersonalInterestItem {
   isPlaceholder?: boolean;
 }
 
+export interface PortraitPhotoItem {
+  id: string;
+  index: string;
+  label: string;
+  caption: string;
+  location: string;
+  accentColor: string;
+  src?: string;
+  alt: string;
+}
+
 export interface NetworkNodeSpec {
   id: string;
   position: [number, number, number];
