@@ -35,7 +35,7 @@ export function NetworkFallback({
             y1="78"
             x2="220"
             y2="342"
-            stroke={isLight ? '#95ABA2' : '#586B66'}
+            stroke={isLight ? '#58656A' : '#586B66'}
             strokeWidth="1.2"
             strokeDasharray="4 4"
           />
@@ -44,7 +44,7 @@ export function NetworkFallback({
             y1="95"
             x2="128"
             y2="328"
-            stroke={isLight ? '#C4D4CD' : '#43534F'}
+            stroke={isLight ? '#7C898E' : '#43534F'}
             strokeWidth="1"
           />
           <line
@@ -52,7 +52,7 @@ export function NetworkFallback({
             y1="95"
             x2="312"
             y2="328"
-            stroke={isLight ? '#C4D4CD' : '#43534F'}
+            stroke={isLight ? '#7C898E' : '#43534F'}
             strokeWidth="1"
           />
 
@@ -75,7 +75,7 @@ export function NetworkFallback({
               >
                 <polygon
                   points="220,-34 380,0 220,34 60,0"
-                  fill={isLight ? '#FFFFFF' : '#36423F'}
+                  fill={isLight ? '#C6CDD0' : '#36423F'}
                   fillOpacity={isActive ? 0.96 : 0.88}
                   stroke={layer.color}
                   strokeWidth={isActive ? 1.8 : 1.1}
@@ -109,7 +109,7 @@ export function NetworkFallback({
                   x="220"
                   y="-11"
                   textAnchor="middle"
-                  fill={isLight ? '#222B29' : '#F2F7F5'}
+                  fill={isLight ? '#12181B' : '#F2F7F5'}
                   fontSize="11"
                   fontWeight="600"
                   fontFamily="Outfit, sans-serif"

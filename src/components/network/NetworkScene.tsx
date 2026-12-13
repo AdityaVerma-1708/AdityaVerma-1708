@@ -224,19 +224,19 @@ export function NetworkScene({
     }
   });
 
-  const sceneBg = theme === 'light' ? '#EAF1ED' : '#2B3432';
+  const sceneBg = theme === 'light' ? '#9BA5A9' : '#2B3432';
 
   return (
     <>
       <color attach="background" args={[sceneBg]} />
-      <fogExp2 attach="fog" args={[sceneBg, theme === 'light' ? 0.02 : 0.026]} />
+      <fogExp2 attach="fog" args={[sceneBg, theme === 'light' ? 0.022 : 0.026]} />
 
-      {/* 3-Point Studio Lighting Rig tuned for Muted Eucalyptus Slate (dark) and Soft Sage Mist (light) */}
+      {/* 3-Point Studio Lighting Rig tuned for Muted Eucalyptus Slate (dark) and Brushed Silver-Grey (light) */}
       <hemisphereLight
         args={[
-          theme === 'light' ? '#FFFFFF' : '#D8ECE6',
-          theme === 'light' ? '#C7D6CF' : '#1E2624',
-          theme === 'light' ? 1.18 : 0.92,
+          theme === 'light' ? '#E4EAEB' : '#D8ECE6',
+          theme === 'light' ? '#586468' : '#1E2624',
+          theme === 'light' ? 1.0 : 0.92,
         ]}
       />
       <directionalLight
@@ -246,20 +246,20 @@ export function NetworkScene({
       />
       <directionalLight
         position={[-8, 3, -6]}
-        intensity={theme === 'light' ? 0.55 : 0.7}
-        color="#5EEAD4"
+        intensity={theme === 'light' ? 0.78 : 0.7}
+        color="#2DD4BF"
       />
       <pointLight
         position={[0, 4.5, 2]}
-        intensity={theme === 'light' ? 0.45 : 0.78}
+        intensity={theme === 'light' ? 0.72 : 0.78}
         distance={14}
-        color="#FDBA74"
+        color="#F59E56"
       />
       <pointLight
         position={[0, -2.5, 3]}
-        intensity={theme === 'light' ? 0.35 : 0.52}
+        intensity={theme === 'light' ? 0.54 : 0.52}
         distance={12}
-        color="#93C5FD"
+        color="#60A5FA"
       />
 
       <OrbitControls

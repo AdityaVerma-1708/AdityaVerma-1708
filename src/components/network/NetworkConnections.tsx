@@ -158,7 +158,7 @@ export function NetworkConnections({
       >
         <lineBasicMaterial
           ref={gridMatRef}
-          color={theme === 'light' ? '#95ABA2' : '#526661'}
+          color={theme === 'light' ? '#58656A' : '#526661'}
           transparent
           opacity={0}
           depthWrite={false}

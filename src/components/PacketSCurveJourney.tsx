@@ -294,16 +294,16 @@ export function PacketSCurveJourney({
                 x2="0%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor={isLight ? '#0F766E' : '#5EEAD4'} />
-                <stop offset="50%" stopColor={isLight ? '#C96A2B' : '#FDBA74'} />
-                <stop offset="100%" stopColor={isLight ? '#2563EB' : '#93C5FD'} />
+                <stop offset="0%" stopColor={isLight ? '#0B6660' : '#5EEAD4'} />
+                <stop offset="50%" stopColor={isLight ? '#B45309' : '#FDBA74'} />
+                <stop offset="100%" stopColor={isLight ? '#1D4ED8' : '#93C5FD'} />
               </linearGradient>
             </defs>
 
             <path
               d={S_CURVE_SVG_PATH}
               fill="none"
-              stroke={isLight ? '#C5D5CE' : '#4A5955'}
+              stroke={isLight ? '#7E8B90' : '#4A5955'}
               strokeWidth="2.2"
               vectorEffect="non-scaling-stroke"
               strokeDasharray="6 6"
@@ -330,16 +330,16 @@ export function PacketSCurveJourney({
                     y1={gy}
                     x2={Math.min(960, gx + gate.span)}
                     y2={gy}
-                    stroke={reached ? gate.color : isLight ? '#C5D5CE' : '#4A5955'}
+                    stroke={reached ? gate.color : isLight ? '#7E8B90' : '#4A5955'}
                     strokeWidth={reached ? '1.6' : '1.1'}
-                    strokeOpacity={reached ? '0.72' : '0.45'}
+                    strokeOpacity={reached ? '0.78' : '0.52'}
                     vectorEffect="non-scaling-stroke"
                   />
                   <circle
                     cx={gx}
                     cy={gy}
                     r={idx === 2 ? '5' : '3.5'}
-                    fill={reached ? gate.color : isLight ? '#FFFFFF' : '#2B3432'}
+                    fill={reached ? gate.color : isLight ? '#C6CDD0' : '#2B3432'}
                     stroke={gate.color}
                     strokeWidth="1.4"
                     vectorEffect="non-scaling-stroke"

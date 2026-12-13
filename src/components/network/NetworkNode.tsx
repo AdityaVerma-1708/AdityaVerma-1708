@@ -103,9 +103,9 @@ export function NetworkNode({
       {/* Part 1: Anodized hexagonal metallic pedestal (bottom-flush on layer slab) */}
       <mesh geometry={BASE_HEX_GEO} position={[0, 0.04, 0]}>
         <meshStandardMaterial
-          color={theme === 'light' ? '#364743' : '#252E2C'}
-          metalness={0.78}
-          roughness={0.28}
+          color={theme === 'light' ? '#1E262A' : '#252E2C'}
+          metalness={0.82}
+          roughness={0.24}
         />
       </mesh>
 
