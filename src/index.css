@@ -10,7 +10,7 @@
 :root {
   --bg-canvas: #F2F6F4;
   --bg-surface: #E7EFEA;
-  --bg-surface-soft: rgba(231, 239, 234, 0.78);
+  --bg-surface-soft: rgba(231, 239, 234, 0.52);
   --bg-card: #FFFFFF;
   --bg-card-muted: #ECF2EF;
   --bg-overlay: rgba(255, 255, 255, 0.96);
@@ -28,7 +28,7 @@
   --accent-blue: #2563EB;
   --accent-amber: #C96A2B;
   --accent-slate: #526A63;
-  --grid-line: rgba(34, 43, 41, 0.055);
+  --grid-line: rgba(34, 43, 41, 0.052);
   --grid-line-accent: rgba(15, 118, 110, 0.08);
   color-scheme: light;
 }
@@ -36,7 +36,7 @@
 .dark {
   --bg-canvas: #2B3432;
   --bg-surface: #313C39;
-  --bg-surface-soft: rgba(49, 60, 57, 0.74);
+  --bg-surface-soft: rgba(49, 60, 57, 0.44);
   --bg-card: #36423F;
   --bg-card-muted: #2F3A37;
   --bg-overlay: rgba(43, 52, 50, 0.96);
@@ -54,7 +54,7 @@
   --accent-blue: #93C5FD;
   --accent-amber: #FDBA74;
   --accent-slate: #8FAEA4;
-  --grid-line: rgba(242, 247, 245, 0.065);
+  --grid-line: rgba(242, 247, 245, 0.055);
   --grid-line-accent: rgba(94, 234, 212, 0.08);
   color-scheme: dark;
 }

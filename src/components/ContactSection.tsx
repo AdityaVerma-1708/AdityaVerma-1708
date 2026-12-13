@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'motion/react';
 import {
+  ArrowUpRight,
   Check,
   Copy,
   FileDown,
@@ -34,25 +35,25 @@ const STAGE_FRAMES: Record<
     title: '1. TX Encapsulation (Source UE → Uu Uplink)',
     detail: 'Prepending Layer 2 (PDCP / RLC / MAC) headers around the profile payload.',
     blocks: [
-      { id: 'mac', label: 'MAC / RLC', color: '#14B8A6' },
-      { id: 'pdcp', label: 'PDCP / IP', color: '#3B82F6' },
-      { id: 'data', label: 'AV. Payload', color: '#1E293B', isPayload: true },
+      { id: 'mac', label: 'MAC / RLC', color: '#2DD4BF' },
+      { id: 'pdcp', label: 'PDCP / IP', color: '#60A5FA' },
+      { id: 'data', label: 'AV. Payload', color: '#222B29', isPayload: true },
     ],
   },
   ran: {
     title: '2. RAN & Transport Relay (gNB → Core UPF)',
     detail: 'Forwarding across Layer 2 transport & N3/GTP-U tunnel toward the serving gNB.',
     blocks: [
-      { id: 'gtpu', label: 'GTP-U / N3', color: '#F59E0B' },
-      { id: 'pdcp', label: 'IP / Profile', color: '#3B82F6' },
-      { id: 'data', label: 'AV. Payload', color: '#1E293B', isPayload: true },
+      { id: 'gtpu', label: 'GTP-U / N3', color: '#F59E56' },
+      { id: 'pdcp', label: 'IP / Profile', color: '#60A5FA' },
+      { id: 'data', label: 'AV. Payload', color: '#222B29', isPayload: true },
     ],
   },
   rx: {
     title: '3. RX Decapsulation (Downlink Uu → Receiver UE)',
     detail: 'Stripping transport & Layer 2 headers cleanly on reception — ready to connect.',
     blocks: [
-      { id: 'app', label: 'App Ready · Connect with Aditya', color: '#F59E0B' },
+      { id: 'app', label: 'App Ready · Connect with Aditya', color: '#F59E56' },
     ],
   },
 };
@@ -103,7 +104,11 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
       id: 'email',
       label: 'Email',
       value: PROFILE_INFO.contact.email,
-      note: 'Placeholder address — replace with your personal email',
+      href: PROFILE_INFO.contact.emailUrl,
+      copyValue: PROFILE_INFO.contact.email,
+      actionLabel: 'Email',
+      isExternal: false,
+      note: PROFILE_INFO.contact.emailNote,
       icon: Mail,
       accent: 'var(--accent-teal)',
     },
@@ -111,7 +116,11 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
       id: 'linkedin',
       label: 'LinkedIn',
       value: PROFILE_INFO.contact.linkedinLabel,
-      note: 'Professional profile placeholder — add your LinkedIn handle',
+      href: PROFILE_INFO.contact.linkedinUrl,
+      copyValue: PROFILE_INFO.contact.linkedinUrl,
+      actionLabel: 'Open',
+      isExternal: true,
+      note: 'Connect professionally & follow career updates',
       icon: Linkedin,
       accent: 'var(--accent-blue)',
     },
@@ -119,7 +128,11 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
       id: 'github',
       label: 'GitHub',
       value: PROFILE_INFO.contact.githubLabel,
-      note: 'Code & repositories placeholder — add your GitHub handle',
+      href: PROFILE_INFO.contact.githubUrl,
+      copyValue: PROFILE_INFO.contact.githubUrl,
+      actionLabel: 'Open',
+      isExternal: true,
+      note: 'Explore repositories, code & AI experiments',
       icon: Github,
       accent: 'var(--ink-primary)',
     },
@@ -127,7 +140,11 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
       id: 'instagram',
       label: 'Instagram',
       value: PROFILE_INFO.contact.instagramLabel,
-      note: 'Social profile placeholder — add your Instagram handle',
+      href: PROFILE_INFO.contact.instagramUrl,
+      copyValue: PROFILE_INFO.contact.instagramUrl,
+      actionLabel: 'Open',
+      isExternal: true,
+      note: 'Say hello & connect beyond engineering',
       icon: Instagram,
       accent: 'var(--accent-amber)',
     },
@@ -326,7 +343,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                     className="rounded-md px-2.5 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap"
                     style={{
                       backgroundColor: blk.color,
-                      color: blk.isPayload ? '#F8FAFC' : '#090D12',
+                      color: blk.isPayload ? '#F2F7F5' : '#1B2523',
                     }}
                   >
                     {blk.label}
@@ -362,36 +379,54 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                     <p className="text-xs font-medium text-[var(--ink-muted)]">
                       {item.label}
                     </p>
-                    <p className="mt-0.5 truncate font-mono text-sm text-[var(--ink-primary)]">
+                    <a
+                      href={item.href}
+                      target={item.isExternal ? '_blank' : undefined}
+                      rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                      className="mt-0.5 block truncate font-mono text-sm text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-teal)]"
+                    >
                       {item.value}
-                    </p>
+                    </a>
                     <p className="mt-1 text-xs text-[var(--ink-muted)]">{item.note}</p>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleCopy(item.id, item.value)}
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-3.5 py-2 text-xs font-medium text-[var(--ink-body)] whitespace-nowrap transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-                >
-                  {isCopied ? (
-                    <>
-                      <Check
-                        className="h-3.5 w-3.5 text-[var(--accent-teal)]"
-                        aria-hidden="true"
-                      />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy
-                        className="h-3.5 w-3.5 text-[var(--ink-muted)]"
-                        aria-hidden="true"
-                      />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+                <div className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={item.href}
+                    target={item.isExternal ? '_blank' : undefined}
+                    rel={item.isExternal ? 'noopener noreferrer' : undefined}
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-teal)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-teal-ink)] whitespace-nowrap transition-colors hover:bg-[var(--accent-teal-hover)]"
+                  >
+                    <span>{item.actionLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(item.id, item.copyValue)}
+                    aria-label={`Copy ${item.label}`}
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-muted)] px-3 py-2 text-xs font-medium text-[var(--ink-body)] whitespace-nowrap transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check
+                          className="h-3.5 w-3.5 text-[var(--accent-teal)]"
+                          aria-hidden="true"
+                        />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy
+                          className="h-3.5 w-3.5 text-[var(--ink-muted)]"
+                          aria-hidden="true"
+                        />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </motion.div>
             );
           })}

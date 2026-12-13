@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FileDown, Menu, Moon, Sun, X } from 'lucide-react';
 import type { NavSectionId } from '../types/portfolio';
+import { BrandLogo } from './ui/BrandLogo';
 
 const NAV_LINKS: { id: NavSectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
@@ -59,17 +60,17 @@ export function Navbar({
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-8">
-        {/* Zone 1: Monogram Wordmark */}
+        {/* Zone 1: Custom Geometric AV Brand Mark */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="font-display text-xl font-bold tracking-tight text-[var(--ink-primary)] whitespace-nowrap shrink-0 transition-opacity hover:opacity-85"
+          className="inline-flex items-center gap-2 text-[var(--ink-primary)] whitespace-nowrap shrink-0 transition-opacity hover:opacity-85"
           aria-label="Aditya Verma Home"
         >
-          AV<span className="text-[var(--accent-teal)]">.</span>
+          <BrandLogo className="h-7 w-auto" />
         </a>
 
         {/* Zone 2: Clean single-line text links */}

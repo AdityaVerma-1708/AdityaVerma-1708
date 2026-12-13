@@ -33,7 +33,7 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(getInitialTheme);
 
-  // Sync .dark class on <html> and persist user theme selection
+  // Sync .dark class on <html>, persist theme, and update browser tab icon
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -46,6 +46,21 @@ export default function App() {
     } catch {
       // ignore storage restrictions
     }
+
+    const bg = theme === 'dark' ? '%232B3432' : '%23F2F6F4';
+    const border = theme === 'dark' ? '%235EEAD4' : '%230F766E';
+    const ink = theme === 'dark' ? '%23F2F7F5' : '%23222B29';
+    const accent = theme === 'dark' ? '%235EEAD4' : '%230F766E';
+    const svgHref = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='${bg}'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' stroke='${border}' stroke-opacity='0.6' stroke-width='2.5'/%3E%3Cpath d='M7 49L22 15L37 49H30.8L22 29.05L13.2 49H7Z' fill='${ink}'/%3E%3Cpath d='M27 15L42 49L57 15H50.8L42 34.95L33.2 15H27Z' fill='${accent}'/%3E%3C/svg%3E`;
+
+    let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.type = 'image/svg+xml';
+    link.href = svgHref;
   }, [theme]);
 
   const handleToggleTheme = useCallback(() => {
@@ -94,7 +109,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-200">
+      <div className="min-h-screen bg-[var(--bg-canvas)] bg-network-grid text-[var(--ink-primary)] transition-colors duration-200">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-teal)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-teal-ink)]"

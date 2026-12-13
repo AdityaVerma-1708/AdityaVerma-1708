@@ -239,7 +239,7 @@ export function PacketSCurveJourney({
   const isLight = theme === 'light';
 
   return (
-    <div ref={containerRef} className="relative bg-[var(--bg-canvas)]">
+    <div ref={containerRef} className="relative bg-transparent">
       {/* TOP-LEFT SOURCE UE ANCHOR */}
       <div className="relative z-20 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 pt-10 sm:px-8">
         <div className="flex items-center gap-3.5 rounded-xl border border-[var(--accent-teal)]/45 bg-[var(--bg-card)] px-4 py-3 shadow-sm">

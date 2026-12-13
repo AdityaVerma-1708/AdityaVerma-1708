@@ -151,11 +151,30 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   {PROFILE_INFO.designation} · {PROFILE_INFO.company}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[var(--ink-muted)]">
-                  <span>{PROFILE_INFO.contact.email}</span>
+                  <a
+                    href={PROFILE_INFO.contact.emailUrl}
+                    className="transition-colors hover:text-[var(--accent-teal)]"
+                  >
+                    {PROFILE_INFO.contact.email}
+                  </a>
                   <span aria-hidden="true">·</span>
-                  <span>{PROFILE_INFO.contact.linkedinLabel}</span>
+                  <a
+                    href={PROFILE_INFO.contact.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-[var(--accent-teal)]"
+                  >
+                    {PROFILE_INFO.contact.linkedinLabel}
+                  </a>
                   <span aria-hidden="true">·</span>
-                  <span>{PROFILE_INFO.contact.githubLabel}</span>
+                  <a
+                    href={PROFILE_INFO.contact.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-[var(--accent-teal)]"
+                  >
+                    {PROFILE_INFO.contact.githubLabel}
+                  </a>
                 </div>
               </div>
 

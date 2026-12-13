@@ -9,8 +9,9 @@ import {
   Play,
   User,
 } from 'lucide-react';
-import { PORTRAIT_PHOTOS, PROFILE_INFO } from '../data/about';
+import { PORTRAIT_PHOTOS } from '../data/about';
 import type { PortraitPhotoItem } from '../types/portfolio';
+import { BrandLogo } from './ui/BrandLogo';
 
 type GalleryMode = 'stack' | 'single';
 
@@ -60,12 +61,10 @@ function PhotoCardSurface({
               aria-hidden="true"
             />
             <div
-              className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border-2 bg-[var(--bg-card)] shadow-sm"
+              className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border-2 bg-[var(--bg-card)] text-[var(--ink-primary)] shadow-sm"
               style={{ borderColor: photo.accentColor }}
             >
-              <span className="font-display text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
-                {PROFILE_INFO.monogram}
-              </span>
+              <BrandLogo className="h-7 w-auto" accentColor={photo.accentColor} />
             </div>
             <div className="relative z-10 mt-4 flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--ink-secondary)]">
               <Camera

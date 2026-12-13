@@ -1,5 +1,6 @@
 import { PROFILE_INFO } from '../data/about';
 import type { NavSectionId } from '../types/portfolio';
+import { BrandLogo } from './ui/BrandLogo';
 
 interface FooterProps {
   onNavigate: (id: NavSectionId) => void;
@@ -18,12 +19,12 @@ export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-10">
+    <footer className="border-t border-[var(--border-hairline)] bg-transparent py-10">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:px-8 md:flex-row md:items-center">
         <div>
           <div className="flex items-center gap-3">
-            <span className="font-display text-lg font-bold tracking-tight text-[var(--ink-primary)]">
-              AV<span className="text-[var(--accent-teal)]">.</span>
+            <span className="inline-flex items-center text-[var(--ink-primary)]" aria-label="Aditya Verma">
+              <BrandLogo className="h-6 w-auto" />
             </span>
             <span className="text-xs text-[var(--ink-muted)]" aria-hidden="true">
               /

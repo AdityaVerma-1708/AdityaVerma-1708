@@ -48,15 +48,11 @@ export function HeroSection({
     <section
       id="home"
       aria-label="Introduction and interactive 3D engineering network"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[var(--bg-canvas)] pt-16"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-transparent pt-16"
     >
-      {/* Subtle architectural background grid with soft radial illumination */}
+      {/* Subtle radial atmospheric illumination over the continuous page grid */}
       <div
-        className="pointer-events-none absolute inset-0 bg-network-grid opacity-75"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_45%,rgba(20,184,166,0.08),transparent_58%),radial-gradient(ellipse_at_24%_30%,rgba(245,158,11,0.06),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_45%,rgba(45,212,191,0.08),transparent_58%),radial-gradient(ellipse_at_24%_30%,rgba(253,186,116,0.055),transparent_55%)]"
         aria-hidden="true"
       />
 
