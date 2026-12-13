@@ -51,6 +51,7 @@ export interface PortraitPhotoItem {
   accentColor: string;
   src?: string;
   alt: string;
+  objectPosition?: string;
 }
 
 export interface NetworkNodeSpec {
@@ -107,7 +108,7 @@ export interface ExperienceItem {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'ai' | 'systems';
+  category: 'ai' | 'systems' | 'web';
   categoryLabel: string;
   statusNote: string;
   summary: string;
@@ -118,8 +119,10 @@ export interface ProjectItem {
   accentColor: string;
   featured?: boolean;
   isPlaceholder?: boolean;
-  githubPlaceholder: string;
-  demoPlaceholder?: string;
+  githubUrl?: string;
+  githubLabel: string;
+  demoUrl?: string;
+  demoLabel?: string;
   highlights: string[];
 }
 
@@ -151,5 +154,23 @@ export interface LearningTopic {
   domain: string;
   summary: string;
   focusPoints: string[];
+  accentColor: string;
+}
+
+export interface AccomplishmentItem {
+  id: string;
+  metric: string;
+  title: string;
+  detail: string;
+  url?: string;
+  accentColor: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  summary: string;
+  url: string;
   accentColor: string;
 }

@@ -48,6 +48,11 @@ function PhotoCardSurface({
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
+            style={
+              photo.objectPosition
+                ? { objectPosition: photo.objectPosition }
+                : undefined
+            }
             className="h-full w-full object-cover object-top"
           />
         ) : (
@@ -100,7 +105,7 @@ function PhotoCardSurface({
             {photo.label}
           </span>
           <span className="font-mono text-[10px] text-[var(--ink-muted)]">
-            {showImage ? 'Active Frame' : 'Ready for Photo'}
+            {showImage ? photo.location : 'Ready for Photo'}
           </span>
         </div>
         <p className="font-display mt-1 text-sm font-semibold text-[var(--ink-primary)]">

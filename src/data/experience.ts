@@ -2,32 +2,31 @@ import type { ExperienceItem } from '../types/portfolio';
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    id: 'nokia-se',
-    role: 'Software Engineer',
-    company: 'Nokia',
+    id: 'nokia-ase',
+    role: 'Associate Software Engineer',
+    company: 'Nokia Solutions and Networks',
     employmentType: 'Full-Time',
-    period: '[Start Date — Present]',
-    location: '[Location Placeholder]',
+    period: '08/2025 — Present',
+    location: 'Bengaluru, Karnataka, India',
     summary:
-      'Working on telecommunications software development for 5G and 4G LTE wireless networks, primarily contributing to transport component engineering at Layer 2 with exposure to emerging AI-RAN features.',
+      'Contributing to the development and maintenance of Nokia’s 5G and 4G LTE Transport Component (Layer 2), implementing network features, and engaging in AI-RAN initiatives.',
     focusAreas: [
-      '5G & 4G LTE Telecommunications Software',
-      'Transport Component Development (Layer 2)',
-      'AI-RAN Feature Exposure',
+      '5G & 4G LTE Transport Component (Layer 2)',
+      'Feature Development & Service Reliability',
+      'AI-RAN (AI Radio Access Network) Initiatives',
     ],
     highlights: [
       {
-        text: 'Contributing to transport component software development, particularly within Layer 2 of 5G and 4G LTE telecommunications systems.',
+        text: '5G & 4G LTE Development: Contributed to the development and maintenance of Nokia’s Transport Component (Layer 2), enhancing system performance, stability, and network efficiency.',
       },
       {
-        text: 'Gaining hands-on exposure to AI-RAN (Artificial Intelligence Radio Access Network) features and how intelligent capabilities intersect with wireless network software.',
+        text: 'Feature Development: Implemented and enhanced features for 5G and 4G LTE networks, improving user experience and service reliability.',
       },
       {
-        text: 'Developing and maintaining software in C++ and Python within Linux-based engineering environments supported by Docker, Kubernetes, and Jenkins CI/CD workflows.',
+        text: 'AI-RAN Exposure: Engaged in AI-RAN (Artificial Intelligence Radio Access Network) initiatives, integrating AI capabilities into radio access networks to improve functionality.',
       },
       {
-        text: '[Editable Placeholder: Add a specific feature, module, or engineering contribution from your work on Layer 2 transport components.]',
-        isPlaceholder: true,
+        text: 'Testing & Collaboration: Collaborating with cross-functional teams to analyze requirements, investigate technical issues, debug software, and ensure reliable feature delivery.',
       },
     ],
     technologies: [
@@ -36,40 +35,47 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Layer 2 Transport',
       'AI-RAN',
       'C++',
+      'C',
       'Python',
       'Linux',
       'Kubernetes',
       'Docker',
-      'Jenkins',
-      'CI/CD',
     ],
   },
   {
     id: 'nokia-intern',
-    role: 'Software Development Engineering Intern',
-    company: 'Nokia',
+    role: 'Software Engineer Intern',
+    company: 'Nokia Solutions and Networks',
     employmentType: 'Internship',
-    period: '[Internship Start — End Date]',
-    location: '[Location Placeholder]',
+    period: '08/2024 — 05/2025',
+    location: 'Bengaluru, Karnataka, India',
     summary:
-      'Completed a software development engineering internship at Nokia, gaining foundational industry experience in telecommunications software engineering, collaborative codebases, and modern build/test workflows.',
+      'Managed CI/CD CRT pipelines and release automation, resolved Coverity security vulnerabilities, and worked hands-on with Kubernetes container management and Linux debugging tools.',
     focusAreas: [
-      'Telecom Software Workflows',
-      'Systems & Linux Tooling',
-      'CI/CD Engineering Practices',
+      'CI/CD & CRT Pipeline Automation',
+      'Security & Coverity Code Quality',
+      'Kubernetes Administration & Linux Debugging',
     ],
     highlights: [
       {
-        text: 'Worked within Nokia engineering teams to understand large-scale 4G LTE and 5G software architectures and development lifecycles.',
+        text: 'CI/CD & Automation: Managed CRT pipelines, automated tagging, and improved version control workflows using Jenkins, Helm, and Git.',
       },
       {
-        text: 'Built hands-on familiarity with C++, Python, Linux development environments, and automated CI/CD pipelines.',
+        text: 'Security & Code Quality: Resolved Coverity vulnerabilities to ensure secure, hardened, and stable production deployments.',
       },
       {
-        text: '[Editable Placeholder: Add your internship project scope, technical deliverables, or key learnings.]',
-        isPlaceholder: true,
+        text: 'Kubernetes & Linux: Worked on Kubernetes administration, container management, and low-level Linux codebase debugging with ctags and cscope.',
       },
     ],
-    technologies: ['4G LTE / 5G', 'C++', 'Python', 'Linux', 'Docker', 'Jenkins', 'CI/CD'],
+    technologies: [
+      'Jenkins',
+      'Helm',
+      'Git',
+      'Coverity',
+      'Kubernetes',
+      'Docker',
+      'Linux (ctags, cscope)',
+      'CI/CD',
+    ],
   },
 ];

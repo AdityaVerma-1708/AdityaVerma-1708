@@ -24,7 +24,7 @@ export function AboutSection() {
             eyebrow="About · Foundations & Personal Story"
             packetHeader="Header H2 · Education & Origins"
             title="A software engineer bridging systems, connectivity and applied AI."
-            description="I work as a Software Engineer at Nokia, developing telecommunications software across 5G and 4G LTE platforms while actively exploring artificial intelligence and modern application engineering."
+            description="I work as an Associate Software Engineer at Nokia Solutions and Networks in Bengaluru, developing 5G and 4G LTE Layer 2 transport software while building applied AI and networking applications."
             accentColor="var(--accent-slate)"
           />
         </div>
@@ -56,17 +56,17 @@ export function AboutSection() {
               and practical artificial intelligence.
             </p>
             <p>
-              At Nokia, I work primarily on transport component development — particularly
-              at Layer 2 — within 5G and 4G LTE software environments, alongside exposure
-              to emerging AI-RAN features. Working on production telecom infrastructure has
-              shaped how I value clean C++ and Python design, Linux tooling, containerization,
-              and disciplined CI/CD workflows.
+              At Nokia Solutions and Networks, I contribute to the development and maintenance
+              of Nokia&apos;s 5G and 4G LTE Transport Component (Layer 2) while engaging in
+              AI-RAN initiatives. Previously as a Software Engineer Intern at Nokia, I managed
+              CRT pipelines with Jenkins, Helm, and Git, resolved Coverity security findings,
+              and worked across Kubernetes administration and Linux debugging (ctags, cscope).
             </p>
             <p>
-              Beyond network systems, I enjoy building user-facing AI-powered applications
-              using the Google Gemini API. Rather than viewing systems software, wireless
-              connectivity, and AI as separate silos, I am most energized where they
-              reinforce one another.
+              Outside telecom infrastructure, I enjoy sharpening algorithms (300+ problems
+              solved on LeetCode in C++) and building practical software—including
+              CoverLetter-Generator powered by the Google Gemini API, a real-time Java socket
+              chat application, and a Chrome extension.
             </p>
 
             {/* Three Balanced Pillars */}
