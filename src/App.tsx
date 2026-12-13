@@ -51,7 +51,7 @@ export default function App() {
     const border = theme === 'dark' ? '%235EEAD4' : '%230B6660';
     const ink = theme === 'dark' ? '%23F2F7F5' : '%2312181B';
     const accent = theme === 'dark' ? '%235EEAD4' : '%230B6660';
-    const svgHref = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='${bg}'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' stroke='${border}' stroke-opacity='0.6' stroke-width='2.5'/%3E%3Cpath d='M7 49L22 15L37 49H30.8L22 29.05L13.2 49H7Z' fill='${ink}'/%3E%3Cpath d='M27 15L42 49L57 15H50.8L42 34.95L33.2 15H27Z' fill='${accent}'/%3E%3C/svg%3E`;
+    const svgHref = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='15' fill='${bg}'/%3E%3Crect x='2' y='2' width='60' height='60' rx='13' stroke='${border}' stroke-opacity='0.55' stroke-width='2'/%3E%3Cpath d='M10 43L22.8 21L35.6 43H30.6L22.8 29.6L15 43H10Z' fill='${ink}'/%3E%3Cpath d='M28.4 21L41.2 43L54 21H49L41.2 34.4L33.4 21H28.4Z' fill='${accent}'/%3E%3C/svg%3E`;
 
     let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
     if (!link) {
