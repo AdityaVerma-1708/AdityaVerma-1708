@@ -80,7 +80,7 @@ export const PROFILE_INFO = {
   heroDescription:
     'Associate Software Engineer at Nokia Solutions and Networks working on 5G & 4G LTE Layer 2 transport software, AI-RAN initiatives, Linux/Kubernetes infrastructure, and Gemini-powered AI applications.',
   heroTags: ['5G / 4G LTE', 'C++ / C / Python', 'Layer 2 & AI-RAN', 'Kubernetes & Linux', 'Gemini API'],
-  resumePdfUrl: './assets/aistudio/Aditya_Resume_0699ffe6.pdf',
+  resumePdfUrl: './Aditya_Verma_Resume.pdf',
   resumeDownloadName: 'Aditya_Verma_Resume.pdf',
   education: {
     degree: 'B.Tech in Information Science and Engineering',

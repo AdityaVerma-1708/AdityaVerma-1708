@@ -115,21 +115,3 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
-
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #printable-resume,
-  #printable-resume * {
-    visibility: visible;
-  }
-  #printable-resume {
-    position: fixed;
-    inset: 0;
-    background: #ffffff !important;
-    color: #0f172a !important;
-    padding: 32px !important;
-    overflow: visible !important;
-  }
-}
