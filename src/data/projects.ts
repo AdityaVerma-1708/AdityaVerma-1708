@@ -1,4 +1,7 @@
 import type { ProjectItem } from '../types/portfolio';
+import coverLetterImg from '../assets/images/project_cover_letter_ai_1796563001968.jpg';
+import geminiAppsImg from '../assets/images/project_gemini_apps_1796563001931.jpg';
+import networkSystemsImg from '../assets/images/project_network_systems_1796563003335.jpg';
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -12,7 +15,7 @@ export const PROJECTS: ProjectItem[] = [
     architectureNote:
       'Designed around structured prompt pipelines and clean user inputs so candidates can iterate quickly on tone, relevance, and clarity without repetitive boilerplate.',
     technologies: ['Google Gemini API', 'Python / Web Stack', 'AI Integration', 'Prompt Engineering'],
-    image: '/src/assets/images/project_cover_letter_ai_1796563001968.jpg',
+    image: coverLetterImg,
     imageAlt: 'Architectural visualization of luminous violet optical planes representing structured AI document generation',
     accentColor: '#E8924C',
     featured: true,
@@ -35,7 +38,7 @@ export const PROJECTS: ProjectItem[] = [
     architectureNote:
       'Built to experiment with reliable API orchestration, context handling, and clean interface design around generative AI capabilities.',
     technologies: ['Google Gemini API', 'Python', 'API Integration', 'Software Design'],
-    image: '/src/assets/images/project_gemini_apps_1796563001931.jpg',
+    image: geminiAppsImg,
     imageAlt: 'Isometric dark titanium modules and luminous crystal channels representing Gemini API software workflows',
     accentColor: '#5B9BF6',
     githubPlaceholder: 'GitHub Collection — [Add Repository URL]',
@@ -57,7 +60,7 @@ export const PROJECTS: ProjectItem[] = [
     architectureNote:
       'Reserved for demonstrating systems-level engineering, protocol tooling, containerized deployment, or algorithmic problem solving.',
     technologies: ['C++', 'Linux', 'Docker', 'Networking Concepts'],
-    image: '/src/assets/images/project_network_systems_1796563003335.jpg',
+    image: networkSystemsImg,
     imageAlt: 'Isometric slate hexagonal routing nodes and cyan optical rings representing a systems networking project',
     accentColor: '#20BFA9',
     isPlaceholder: true,
